@@ -25,7 +25,7 @@ cp .dev.vars.example .dev.vars
 chmod 600 .dev.vars
 ```
 
-`.dev.vars`에 서로 다른 무작위 값으로 HOST_PASSWORD(8~256자), SESSION_SECRET(32자 이상 무작위, 세션 서명용), VIEW_TOKEN(32자 이상)을 넣는다. 테스트 스크립트가 읽을 수 있도록 `KEY="value"` 형식으로 작성한다. 현재 작업 환경에는 임의로 생성한 로컬 전용 값이 이미 들어 있다. 이를 운영 값으로 재사용하지 않는다. `.dev.vars`, `.env*`, `node_modules/`, `.wrangler/`, 테스트 캡처는 gitignore 대상이다.
+`.dev.vars`에 서로 다른 무작위 값으로 HOST_PASSWORD(8~256자), VIEW_TOKEN(32자 이상)을 넣는다. 테스트 스크립트가 읽을 수 있도록 `KEY="value"` 형식으로 작성한다. 현재 작업 환경에는 임의로 생성한 로컬 전용 값이 이미 들어 있다. 이를 운영 값으로 재사용하지 않는다. `.dev.vars`, `.env*`, `node_modules/`, `.wrangler/`, 테스트 캡처는 gitignore 대상이다.
 
 ```sh
 npm run sync-deck
