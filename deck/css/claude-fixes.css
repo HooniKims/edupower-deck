@@ -1,0 +1,6 @@
+/* Claude QA 수정 (2026-11-02): 문서 무대가 제목을 가리지 않게 축소·하향 (내부 확대 계산은 864px 기준 그대로) */
+.document-theater{top:240px!important;transform:rotate(1.2deg) scale(.86)!important;transform-origin:100% 0!important}
+.slide-head{z-index:9}
+.quote-card.verbatim p{font-size:46px;line-height:1.42;letter-spacing:-1px}
+.quote-card p{font-size:58px}
+.mega-key{opacity:.92!important}

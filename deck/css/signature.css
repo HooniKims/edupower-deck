@@ -1,0 +1,163 @@
+/* 시그니처 장면 스타일 (Claude 제작) — 서체는 Paperlogy 전제 */
+/* 덱 공용 CSS에 리셋이 없어도 위치가 흔들리지 않도록 여백을 직접 초기화 */
+.slide[data-scene^="sig-"] *, .slide[data-scene^="sig-"] *::before, .slide[data-scene^="sig-"] *::after { margin: 0; box-sizing: border-box; }
+.slide[data-scene^="sig-"]::before { display: none; }
+.slide[data-scene^="sig-"] {
+  --sig-ink: #f4f6fb;
+  --sig-dim: rgba(244, 246, 251, 0.62);
+  --sig-bg: #070a14;
+  --sig-warm: #ffb35c;
+  font-family: "Paperlogy", var(--sans, sans-serif);
+  background: radial-gradient(120% 90% at 50% 40%, #121a33 0%, var(--sig-bg) 62%) !important;
+  color: var(--sig-ink);
+  padding: 0;
+  overflow: hidden;
+}
+.slide[data-scene^="sig-"] .sig-field,
+.slide[data-scene^="sig-"] .sig-bgimg {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.slide[data-scene^="sig-"] .sig-bgimg { object-fit: cover; opacity: 0.28; mix-blend-mode: screen; filter: saturate(0.8); }
+.slide[data-scene^="sig-"] .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- opening ---------- */
+.slide[data-scene="sig-opening"] .sig-kicker {
+  position: absolute; left: 140px; top: 110px;
+  font-weight: 500; font-size: 30px; letter-spacing: 0.06em; color: var(--sig-dim);
+}
+.slide[data-scene="sig-opening"] .sig-question {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; font-weight: 800; font-size: 120px; letter-spacing: -0.03em; line-height: 1.15;
+  white-space: nowrap;
+}
+.slide[data-scene="sig-opening"] .sig-question .ch { display: inline-block; white-space: pre; }
+.slide[data-scene="sig-opening"] .sig-title {
+  position: absolute; left: 140px; right: 140px; bottom: 300px;
+  font-weight: 900; font-size: 96px; line-height: 1.12; letter-spacing: -0.035em;
+}
+.slide[data-scene="sig-opening"] .sig-title .l { display: block; }
+.slide[data-scene="sig-opening"] .sig-title .l.thin { font-weight: 200; }
+.slide[data-scene="sig-opening"] .sig-title em { font-style: normal; color: #9fe8ff; }
+.slide[data-scene="sig-opening"] .sig-sub {
+  position: absolute; left: 140px; bottom: 220px; font-weight: 400; font-size: 36px; color: var(--sig-dim);
+}
+.slide[data-scene="sig-opening"] .sig-team {
+  position: absolute; left: 140px; bottom: 110px; display: flex; gap: 22px; list-style: none;
+}
+.slide[data-scene="sig-opening"] .sig-team li {
+  font-weight: 700; font-size: 34px; padding: 14px 28px; border-radius: 999px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+}
+.slide[data-scene="sig-opening"] .sig-team li small { font-weight: 300; font-size: 24px; margin-left: 10px; color: var(--sig-dim); }
+.slide[data-scene="sig-opening"] .sig-team li.school { background: #9fe8ff; color: #07101f; border-color: transparent; }
+
+/* ---------- chapter ---------- */
+.slide[data-scene="sig-chapter"] { --act: #7c9bff; }
+.slide[data-scene="sig-chapter"] .sig-wipe { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: grid; grid-template-rows: repeat(3, 1fr); }
+.slide[data-scene="sig-chapter"] .sig-wipe i { display: block; background: var(--act); }
+.slide[data-scene="sig-chapter"] .sig-wipe i:nth-child(2) { background: #f4f6fb; }
+.slide[data-scene="sig-chapter"] .sig-han {
+  position: absolute; right: 60px; top: 50%; width: 900px; height: 900px; transform: translateY(-50%);
+}
+.slide[data-scene="sig-chapter"] .sig-han svg { width: 100%; height: 100%; overflow: visible; }
+.slide[data-scene="sig-chapter"] .sig-han text { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 820px; }
+.slide[data-scene="sig-chapter"] .han-stroke { fill: none; stroke: var(--act); stroke-width: 3; stroke-dasharray: 3000; stroke-dashoffset: 3000; }
+.slide[data-scene="sig-chapter"] .han-fill { fill: var(--act); opacity: 0.16; }
+.slide[data-scene="sig-chapter"] .sig-actno {
+  position: absolute; left: 140px; top: 120px; font-weight: 300; font-size: 34px; letter-spacing: 0.4em; color: var(--act);
+}
+.slide[data-scene="sig-chapter"] .sig-act-en {
+  position: absolute; left: 132px; top: 230px; font-weight: 900; font-size: 210px; letter-spacing: -0.04em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--act); opacity: 0; font-family: "Paperlogy", sans-serif;
+}
+.slide[data-scene="sig-chapter"] .sig-act-title {
+  position: absolute; left: 140px; top: 520px; max-width: 1100px;
+  font-weight: 900; font-size: 104px; line-height: 1.12; letter-spacing: -0.035em; perspective: 800px;
+}
+.slide[data-scene="sig-chapter"] .sig-act-title .ch { display: inline-block; transform-origin: 50% 100%; white-space: pre; }
+.slide[data-scene="sig-chapter"] .sig-act-sub {
+  position: absolute; left: 140px; top: 800px; font-weight: 400; font-size: 38px; color: var(--sig-dim);
+}
+.slide[data-scene="sig-chapter"] .sig-acts {
+  position: absolute; left: 140px; right: 140px; bottom: 80px; display: flex; justify-content: space-between; list-style: none;
+}
+.slide[data-scene="sig-chapter"] .sig-acts li span { background: var(--sig-bg); padding: 0 12px; }
+.slide[data-scene="sig-chapter"] .sig-acts li { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 22px; letter-spacing: 0.2em; }
+.slide[data-scene="sig-chapter"] .sig-acts li b {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  font-family: "Noto Serif KR", serif; font-size: 30px; background: #0b1020; border: 2px solid rgba(255,255,255,0.2);
+}
+.slide[data-scene="sig-chapter"] .sig-acts li.done { color: rgba(255,255,255,0.7); }
+.slide[data-scene="sig-chapter"] .sig-acts li.done b { border-color: var(--c); color: var(--c); }
+.slide[data-scene="sig-chapter"] .sig-acts li.on { color: var(--c); }
+.slide[data-scene="sig-chapter"] .sig-acts li.on b { background: var(--c); color: #07101f; border-color: var(--c); box-shadow: 0 0 40px var(--c); }
+.slide[data-scene="sig-chapter"] .sig-acts .rail { position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: rgba(255,255,255,0.12); z-index: 1; }
+.slide[data-scene="sig-chapter"] .sig-acts .fill { position: absolute; inset: 0; background: var(--act); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- climax ---------- */
+.slide[data-scene="sig-climax"] .sig-quote {
+  position: absolute; left: 160px; right: 160px; top: 300px; text-align: center;
+}
+.slide[data-scene="sig-climax"] .sig-quote blockquote {
+  font-weight: 300; font-size: 72px; line-height: 1.35; letter-spacing: -0.02em;
+}
+.slide[data-scene="sig-climax"] .sig-quote figcaption { margin-top: 36px; font-size: 26px; color: var(--sig-dim); letter-spacing: 0.04em; }
+.slide[data-scene="sig-climax"] .sig-evidence {
+  position: absolute; left: 50%; top: 640px; transform: translateX(-50%);
+  display: flex; align-items: baseline; gap: 18px; padding: 18px 40px; border-radius: 999px;
+  background: rgba(244,255,106,0.1); border: 1px solid rgba(244,255,106,0.5); white-space: nowrap;
+}
+.slide[data-scene="sig-climax"] .sig-evidence b { font-weight: 900; font-size: 64px; color: #f4ff6a; }
+.slide[data-scene="sig-climax"] .sig-evidence span { font-weight: 400; font-size: 30px; color: var(--sig-dim); }
+.slide[data-scene="sig-climax"] .sig-insight {
+  position: absolute; left: 120px; right: 120px; top: 400px; text-align: center;
+  font-weight: 900; font-size: 104px; line-height: 1.15; letter-spacing: -0.04em;
+}
+.slide[data-scene="sig-climax"] .sig-insight .w { display: inline-block; }
+.slide[data-scene="sig-climax"] .sig-insight em {
+  --hl: 0%;
+  font-style: normal; display: inline-block; color: #f4ff6a; padding: 0 0.12em;
+  background: linear-gradient(90deg, #f4ff6a var(--hl), transparent var(--hl));
+}
+.slide[data-scene="sig-climax"] .sig-insight-sub {
+  position: absolute; left: 0; right: 0; bottom: 170px; text-align: center; font-weight: 400; font-size: 38px; color: var(--sig-dim);
+}
+.slide[data-scene="sig-climax"] .sig-sweep {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+}
+
+/* ---------- ending ---------- */
+.slide[data-scene="sig-ending"] .sig-echo {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; font-weight: 800; font-size: 100px; letter-spacing: -0.03em; white-space: nowrap;
+}
+.slide[data-scene="sig-ending"] .sig-final {
+  position: absolute; left: 140px; right: 140px; top: 470px; text-align: center;
+  font-weight: 900; font-size: 116px; line-height: 1.2; letter-spacing: -0.04em;
+}
+.slide[data-scene="sig-ending"] .sig-final .w { display: inline-block; }
+.slide[data-scene="sig-ending"] .sig-final em { font-style: normal; color: var(--sig-warm); }
+.slide[data-scene="sig-ending"] .sig-thanks {
+  position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-weight: 900; font-size: 180px; letter-spacing: -0.04em;
+}
+.slide[data-scene="sig-ending"] .sig-thanks .ch { display: inline-block; }
+.slide[data-scene="sig-ending"] .sig-credits {
+  position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 34px; font-weight: 400; color: var(--sig-dim); line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-scene^="sig-"] * { transition: none !important; }
+}
+
+/* ---------- opening 배경 영상 (Higgsfield) ---------- */
+.slide[data-scene="sig-opening"] .sig-bgvideo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+  filter: saturate(1.1) contrast(1.05);
+}
+.slide[data-scene="sig-opening"] .sig-veil {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background:
+    linear-gradient(90deg, rgba(7,10,20,0.85) 0%, rgba(7,10,20,0.35) 55%, rgba(7,10,20,0.1) 100%),
+    linear-gradient(0deg, rgba(7,10,20,0.9) 0%, rgba(7,10,20,0) 45%);
+}

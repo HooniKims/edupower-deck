@@ -1,0 +1,11 @@
+{
+  "$schema":"node_modules/wrangler/config-schema.json",
+  "name":"edupower-deck", "main":"src/index.ts", "compatibility_date":"2026-10-24",
+  "assets":{"directory":"./public", "binding":"ASSETS", "run_worker_first":true, "html_handling":"none", "not_found_handling":"none"},
+  "durable_objects":{"bindings":[{"name":"ROOMS","class_name":"DeckRoom"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["DeckRoom"]}],
+  "build":{"command":"npm run build"},
+  "workers_dev":false, "preview_urls":false,
+  "routes":[{"pattern":"edupower.alluser.kr","custom_domain":true}],
+  "observability":{"enabled":false}
+}

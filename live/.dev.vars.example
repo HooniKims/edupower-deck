@@ -1,0 +1,3 @@
+# Copy to .dev.vars; set separate random local values. Never commit .dev.vars.
+HOST_PASSWORD=""
+VIEW_TOKEN=""

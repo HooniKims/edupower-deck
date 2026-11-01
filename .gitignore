@@ -1,0 +1,30 @@
+# 허용 목록 방식: 아래에 명시한 것만 저장소에 올린다.
+# 카카오톡 대화 원본, 사진·영상 원본 폴더, 배포 비밀정보는 절대 올리지 않는다.
+/*
+!/.gitignore
+!/README.md
+!/deck/
+!/live/
+!/_orchestration/
+/_orchestration/*
+!/_orchestration/BRIEF.md
+!/_orchestration/STATUS.md
+!/_orchestration/serve.js
+!/_orchestration/claude_signature/
+!/_orchestration/storyboard/
+!/_orchestration/script/
+!/_orchestration/design/
+/_orchestration/design/video_candidates/
+/deck/assets/img/gen/_workspace/
+/live/node_modules/
+/live/.wrangler/
+/live/.dev.vars
+/live/.dev.vars.*
+!/live/.dev.vars.example
+/live/public/deck/
+/live/public/vendor/
+/live/test-results/
+/live/.deck-sync.*
+.DS_Store
+배포_비밀정보.txt
+*.before_claude.json

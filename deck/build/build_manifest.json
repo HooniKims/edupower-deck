@@ -1,0 +1,20 @@
+{
+  "source": "_orchestration/storyboard/story_data.json",
+  "sha256": "eef30a785cced4b46bc4852a8e3d75cb9e034ef1c2e90d4e4172ce0e7097342f",
+  "slides": 36,
+  "steps": 103,
+  "images": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12"
+  ]
+}

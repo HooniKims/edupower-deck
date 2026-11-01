@@ -1,0 +1,92 @@
+[
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-1Thin.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-1Thin.ttf",
+    "SHA256": "b7e05f378f5fcb444a10fb5d423ba8ca1ff72f18feeb98f615b760bf5fce33b2",
+    "바이트": 683476,
+    "WOFF2": "deck/assets/fonts/Paperlogy-1Thin.woff2",
+    "WOFF2_SHA256": "5bf228c2f1a9a6da0b996a7eff58155739f7d351535f13244b34c9eceed97fb9",
+    "굵기": 250,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-2ExtraLight.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-2ExtraLight.ttf",
+    "SHA256": "8c4148d3e0a4abf21fac5102e8f6f0098163a85a6545b5a49033289421b6b8b6",
+    "바이트": 681632,
+    "WOFF2": "deck/assets/fonts/Paperlogy-2ExtraLight.woff2",
+    "WOFF2_SHA256": "9ca80198b33397bd0aa5c99b63c1b622273e8ac6a825b82e7014d0d331f20c52",
+    "굵기": 250,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-3Light.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-3Light.ttf",
+    "SHA256": "5a5a4c9acdbaa99b7ca72dd3f428ba962953201d39abc7181104953919d9cf60",
+    "바이트": 680656,
+    "WOFF2": "deck/assets/fonts/Paperlogy-3Light.woff2",
+    "WOFF2_SHA256": "d5cf64429a2b55b54edce45e704b966d8d7b5a2825ae572055eb5136e5183756",
+    "굵기": 300,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-4Regular.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-4Regular.ttf",
+    "SHA256": "fde17e6e5acabcfabdad79f37fedc01405a0d6298c965b3f99378dd89a25b1ba",
+    "바이트": 679480,
+    "WOFF2": "deck/assets/fonts/Paperlogy-4Regular.woff2",
+    "WOFF2_SHA256": "79f0c6118e6c70833c1989ddaa19e3b1b86f0fa85835511dd7de779bbe4e30a4",
+    "굵기": 400,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-5Medium.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-5Medium.ttf",
+    "SHA256": "82850732d41ab446f807eddde46349a7ad5f3525970d7196e061f945db9731d3",
+    "바이트": 678560,
+    "WOFF2": "deck/assets/fonts/Paperlogy-5Medium.woff2",
+    "WOFF2_SHA256": "751582b06e27dec67cb94699352d84f0e425b18d75683a58ab9cb12b6a9b390d",
+    "굵기": 500,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-6SemiBold.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-6SemiBold.ttf",
+    "SHA256": "59c1927c28ad6833adfce6298c445fe0474072be4f9ddb2b88ed2a4187db050e",
+    "바이트": 677712,
+    "WOFF2": "deck/assets/fonts/Paperlogy-6SemiBold.woff2",
+    "WOFF2_SHA256": "6c0ca890116fdcf91de6a4e1e55d2faac33378046ef075ca59e80f2d704762da",
+    "굵기": 600,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-7Bold.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-7Bold.ttf",
+    "SHA256": "fe71049fe3d3a7dd3f2e0c12efd850acd1293658181af322348edde9b016e6ba",
+    "바이트": 676716,
+    "WOFF2": "deck/assets/fonts/Paperlogy-7Bold.woff2",
+    "WOFF2_SHA256": "a811930c112b6cdd62a7624b2e620d1573a30a765c0f4d78a74e2b06c342381f",
+    "굵기": 700,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-8ExtraBold.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-8ExtraBold.ttf",
+    "SHA256": "4978d68ea7a6dcba7d00e17cd346a460e24652133b0658f57a68e1e35a603dc4",
+    "바이트": 673912,
+    "WOFF2": "deck/assets/fonts/Paperlogy-8ExtraBold.woff2",
+    "WOFF2_SHA256": "d0ef141a7bb6c640e78cb8195676a2bf4268e5a51291910a36cb68218038a167",
+    "굵기": 800,
+    "문자맵일치": true
+  },
+  {
+    "원본": "/Users/greenguyhh/Desktop/Codex_Work/3.ppt작업/폰트/Paperlogy-9Black.ttf",
+    "복사본": "deck/assets/fonts/Paperlogy-9Black.ttf",
+    "SHA256": "9570493ab4f9ab961979af822b1626aefd4ed3ac9b9c2a8e24a8d1138de17b49",
+    "바이트": 674456,
+    "WOFF2": "deck/assets/fonts/Paperlogy-9Black.woff2",
+    "WOFF2_SHA256": "da59697d7074984f8c89b1cff633f8208e57c44ee3d14f65cb67d65c64914bce",
+    "굵기": 900,
+    "문자맵일치": true
+  }
+]
