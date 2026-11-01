@@ -22,7 +22,7 @@ for s in slides:
   s['assets'] += [dict(id=f'P{n:02}',path=photo_paths[n],status='얼굴 없는 후보, 화면·이름 재확인') for n in (6,9,10)]
  if s['number']==18:
   ss=json.loads((O/'research/sensor_data.json').read_text())['파일'];s['assets'] += [dict(id=x['파일명'],path=x['파일'],status='실측, 내부 날짜 2026/09/14') for x in ss if x['모둠']=='1모둠']
-(S/'story_data.json').write_text(json.dumps(d,ensure_ascii=False,indent=2))
+# 원고 단일 원천은 읽기 전용으로 유지한다.
 total=sum(s['spoken_chars'] for s in slides); speech=total/5; cumulative=0
 intro=f'''# 30분 발표 스토리보드
 
@@ -107,19 +107,48 @@ for s in slides:
 script+='\n## 예상 질의응답\n\n본 발표 30분과 별도다.\n'
 for i,q in enumerate(d['qa'],1):script+=f"\n### {i}. {q['question']}\n\n{q['answer']}\n\n근거: "+'; '.join(mdref(r) for r in q['refs'])+' '+q['location']+'\n'
 (P/'발표대본.md').write_text(script)
-font_faces='@font-face{font-family:Pretendard;font-weight:45 920;src:url("../../deck/assets/fonts/PretendardVariable.woff2") format("woff2-variations");}'
-css=font_faces+'''\n@page{size:A4;margin:16mm 17mm;}*{box-sizing:border-box}body{font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-weight:500;font-size:17pt;line-height:1.65;color:#142b3a;margin:0;word-break:keep-all}main{max-width:185mm;margin:auto}h1{font-size:28pt;line-height:1.35}h2{font-size:23pt;line-height:1.35;margin:0 0 8mm;font-weight:800}h3{font-size:19pt;break-after:avoid}.qa article{break-inside:avoid;page-break-inside:avoid}.cover,.scene,.qa{break-before:page;padding-top:2mm}.cover{break-before:auto}.meta{font-size:11pt;color:#405866;line-height:1.5}.cue{font-size:12pt;font-weight:700;color:#005b6c;margin:6mm 0 2mm;break-after:avoid}.cue span{font-weight:400;color:#526574}.speech{margin:0 0 4mm;orphans:3;widows:3}.step{break-inside:avoid}.sources{font-size:9pt;line-height:1.45;padding-left:4mm;overflow-wrap:anywhere;word-break:break-all}.sources li{margin-bottom:2mm}.risk{font-size:10pt;line-height:1.5;background:#fff6df;padding:3mm}.next{font-size:11pt;font-weight:700;margin-top:5mm;clear:both;break-inside:avoid}.production{break-before:page;padding-top:2mm}.production .risk{break-inside:avoid}.production h2{font-size:20pt}a{color:inherit;text-decoration:none}@media screen{body{background:#eef1f4}main{background:#fff;padding:15mm;max-width:220mm}.scene,.qa{border-top:1px solid #c6ced5;margin-top:16mm;padding-top:12mm}}'''
-body=f'<section class="cover"><h1>발표대본</h1><h2>한 교실의 실험이<br>학교의 힘이 될 수 있을까?</h2><p>국어 교사 김형훈<br>등촌중학교 연구 4팀</p><p class="meta">36장 · 30분 · 말할 본문 {total:,}자<br>실제 리허설 전</p><p class="risk">24장 클라이맥스는 강미선의 HWP 성찰 기록에 근거합니다. 인용 결론과 수치는 교사 기록이며 녹취·현재 CSV 재계산값과 구분합니다.</p><p class="meta">[진입]은 자동 첫 단계입니다. [클릭]은 내부 단계 이동입니다. 쉼·강조·출처·제작 메모는 읽지 않습니다. 문구와 노트는 같은 원문에서 생성했습니다.</p></section>'
+# 발표자 인쇄본: 말할 문장은 반드시 paras에서 직접 가져온다.
+REF_NAMES = {
+ 'B1':'2026 강서양천교육지원청 계획', 'B2':'2026 등촌중학교 연구계획서',
+ 'B3':'중간점검 보고서 1차', 'B4':'회의록(2026.08.24)', 'B5':'회의 전사본(2026.08.24)',
+ 'C1':'공공데이터 출처와 정정', 'C2':'패들렛 1학년 질문과 3학년 모범답변',
+ 'C3':'교사용 정리', 'C4':'공개수업 공동 큐시트(2026.09.21)',
+ 'C5':'공개수업 자기수업성찰 평가서(9월 21일, 김형훈)',
+ 'C6':'공개수업 교차컨설팅 일지·수업참관록·수업참관등록부',
+ 'C7':'학교교육력 제고 공개수업 포스터', 'KMS21':'공개수업 자기수업성찰 평가서(9월 21일, 강미선)',
+ 'L2':'공개수업 지도안(강미선·김형훈)', 'L3':'프롬프트 설계 단계별 카드 3판',
+ 'L4':'공개수업 지도안(이강실)', 'L5':'공개수업 지도안(강미선)',
+ 'M2':'2차 협의자료(2026.08.25)', 'M4':'3차시 융합지도안 해설판',
+ 'P1':'공공데이터 원자료 대조(2024~2025)', 'P2':'발표용 가공수치 검산표',
+ 'Q1':'3학년 1반 5조 발표자료', 'S1':'학교교육력 제고 연구교원 4팀 중간점검 보고서 2차',
+ 'S3':'학교교육력 제고 연구교원 4팀 중간점검 자료 제출'
+}
+def printrefs(item):
+ names=list(dict.fromkeys(REF_NAMES.get(r['id'], U.normalize('NFC',Path(r['path']).stem).replace('_',' ')) for r in item['refs'] if r['id'] not in ('H1','M3')))
+ return '<p class="sources">출처 · '+esc(' / '.join(names))+'</p>' if names else ''
+def printsteps(s):
+ assert s['paras']==[x['text'] for x in s['steps']], s['id']
+ return ''.join('<div class="step"><div class="cue"><span class="chip '+('click' if i else 'entry')+'">'+('[클릭]' if i else '[진입]')+'</span><span class="step-no">'+str(i+1)+' / '+str(len(s['paras']))+'</span></div><p class="speech">'+esc(para)+'</p></div>' for i,para in enumerate(s['paras']))
+font_faces='@font-face{font-family:Pretendard;font-style:normal;font-weight:100 900;src:url("../../deck/assets/fonts/PretendardVariable.woff2") format("woff2");}'
+css=font_faces+"""
+@page{size:A4 portrait;margin:17mm 18mm 18mm;@bottom-center{content:counter(page);font-family:Pretendard,sans-serif;font-size:9pt;color:#67716b}}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-size:17pt;font-weight:400;line-height:1.58;color:#202b29;margin:0;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0}h1{font-size:31pt;line-height:1.35;font-weight:700;letter-spacing:-.6pt}h2{font-size:23pt;line-height:1.3;font-weight:700;margin:4mm 0 5mm;letter-spacing:-.4pt}h3{font-size:18pt;line-height:1.4;font-weight:650;margin-bottom:4mm}
+.cover,.scene,.qa{break-before:page}.cover{break-before:auto;padding-top:24mm}.cover-label{font-size:11pt;color:#1f5c5a;letter-spacing:2pt;margin-bottom:14mm}.cover h1{margin-bottom:16mm}.topic{font-size:18pt;line-height:1.6;max-width:156mm}.team{font-size:16pt;margin-top:22mm;line-height:1.8}.cover-meta{font-size:13pt;margin-top:8mm;color:#59665f}.legend{font-size:10pt;color:#59665f;margin-top:22mm;line-height:1.8}
+.scene-head{border-top:2pt solid #1f5c5a;padding-top:5mm;break-inside:avoid;break-after:avoid}.scene[data-act="02막"] .scene-head{border-color:#6f7f62}.scene[data-act="03막"] .scene-head{border-color:#e2725b}.scene[data-act="04막"] .scene-head{border-color:#b4862f}
+.kicker{font-size:11pt;font-weight:650;color:#1f5c5a;display:flex;justify-content:space-between}.meta{font-size:10pt;line-height:1.6;color:#66716c;margin-bottom:6mm}.step{break-inside:avoid;margin-bottom:5mm}.cue{display:flex;align-items:center;gap:3mm;margin-bottom:2mm;break-after:avoid}.chip{display:inline-block;font-size:10pt;font-weight:650;line-height:1.4;border-radius:2mm;padding:1mm 2.8mm}.click{background:#f8d8ce;color:#783e2c;border:.6pt solid #d79079}.entry{background:#e8eeea;color:#486054;border:.6pt solid #c5d1c9}.step-no{font-size:9pt;color:#768079}.speech{font-size:17pt;font-weight:400;orphans:3;widows:3}.sources{font-size:8pt;font-weight:400;line-height:1.45;color:#737c77;margin-top:5mm;padding-top:3mm;border-top:.5pt solid #d7ded9;break-inside:avoid}.next{font-size:9pt;color:#61716a;margin-top:4mm}.qa h2{margin-top:0}.qa article{break-inside:avoid;margin:0 0 10mm;padding-bottom:4mm}.qa .speech{font-size:17pt}.qa .sources{margin-top:3mm;padding-top:2mm}.qa-intro{font-size:10pt;color:#66716c;margin-bottom:8mm}
+@media screen{body{background:#e8ece9}main{background:white;width:210mm;margin:auto;padding:17mm 18mm}.scene,.qa{margin-top:20mm}}
+"""
+body='<section class="cover"><p class="cover-label">발표자용 대본</p><h1>한 교실의 실험이<br>학교의 힘이 될 수 있을까?</h1><p class="topic">AI 디지털 기반 글로벌 데이터 사이언스를 활용한<br>중3 융합 교육과정 모델 개발</p><p class="team">등촌중학교 연구 4팀<br>강미선·이강실·김형훈</p><p class="cover-meta">30분 · 36장</p><p class="legend"><span class="chip entry">[진입]</span> 장을 연 뒤 말하기 &nbsp; <span class="chip click">[클릭]</span> 클릭한 뒤 이어 말하기<br>각 장 마지막 문장을 마친 뒤 다음 장으로 이동합니다.</p></section>'
 notes=[]
 for s in slides:
- notebody=htmlsteps(s)+htmlrefs(s)
- notes.append(f'<aside class="notes" data-slide-id="{s["id"]}" data-source="story_data.json">{notebody}</aside>')
- body+=f'<section class="scene" id="{s["id"]}"><h2>{s["number"]:02}. {esc(s["title"])}</h2><p class="meta">{AL(s)} · 블록 {s["block"]} · {timefmt(s["start_seconds"])}~{timefmt(s["start_seconds"]+s["seconds"])}<br>본문 {s["spoken_chars"]}자 · 낭독 {s["speech_seconds_at_300"]}초 + 쉼·조작 {s["pause_control_seconds"]}초</p>'+htmlsteps(s)+'<p class="next">[다음 장]</p>'+(f'<p class="risk">제작 메모: {esc(s["risk"])}</p>' if s['risk'] and s['number']!=31 else '')+(htmlrefs(s) if s['number']!=31 else '')+'</section>'
- if s['number']==31:body+='<section class="production"><h2>31장 제작메모·출처(낭독 제외)</h2>'+f'<p class="risk">{esc(s["risk"])}</p>'+htmlrefs(s)+'</section>'
-body+='<section class="qa"><h2>예상 질의응답</h2><p class="meta">본 발표 30분과 별도입니다.</p>'
-for i,q in enumerate(d['qa'],1):body+=f'<article><h3>{i}. {esc(q["question"])}</h3><p>{esc(q["answer"])}</p><p class="meta">{esc(q["location"])}</p>{htmlrefs(q)}</article>'
+ notes.append(f'<aside class="notes" data-slide-id="{s["id"]}" data-source="story_data.json">{htmlsteps(s)}{htmlrefs(s)}</aside>')
+ body+=f'<section class="scene" id="{s["id"]}" data-act="{AL(s)}"><header class="scene-head"><p class="kicker"><span>{s["number"]:02}장 / 36장</span><span>{AL(s)}</span></p><h2>{esc(s["title"])}</h2><p class="meta">시간 {s["seconds"]}초 · 누적 {timefmt(s["start_seconds"])}~{timefmt(s["start_seconds"]+s["seconds"])}</p></header>'+printsteps(s)+printrefs(s)+'</section>'
+body+='<section class="qa"><h2>예상 질의응답</h2><p class="qa-intro">발표 30분과 별도</p>'
+for i,q in enumerate(d['qa'],1):body+=f'<article><h3>{i:02}. {esc(q["question"])}</h3><p class="speech">{esc(q["answer"])}</p>{printrefs(q)}</article>'
 body+='</section>'
-(P/'발표대본.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>30분 발표대본</title><style>'+css+'</style></head><body><main>'+body+'</main></body></html>')
+(P/'발표대본.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>발표대본</title><style>'+css+'</style></head><body><main>'+body+'</main></body></html>')
 (P/'notes_fragments.html').write_text('\n'.join(notes))
 # 계약 구조의 마크업 후보, 검토 파일에만 저장
 sigmarks=[]
@@ -136,5 +165,5 @@ for sid,v in d['signature'].items():
  mark+=f'<aside class="notes">{htmlsteps(s)}{htmlrefs(s)}</aside></section>';sigmarks.append(mark)
 (S/'signature_markup_candidates.html').write_text('<!-- GATE 1 후보. s24 KMS21 교사 성찰 근거 4단계. 덱 연결 금지. -->\n'+'\n'.join(sigmarks))
 # 누적 시각·자산을 포함한 기준 데이터를 다시 저장
-(S/'story_data.json').write_text(json.dumps(d,ensure_ascii=False,indent=2))
+# 원고 단일 원천은 읽기 전용으로 유지한다.
 print('산출물 생성',total,'자',len(slides),'장',len(motions),'모션용어')
