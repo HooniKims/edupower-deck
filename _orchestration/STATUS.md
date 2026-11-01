@@ -211,3 +211,5 @@ REDESIGN_02 0~7절 및 감독 overlap 기준을 반영했다. 레이아웃·모�
 - 감독 고정 규칙: 앞으로 모든 영상은720p만 생성. 더 높은 해상도·업스케일 금지. 이미 접수한 CV01·CV02도720p·5초·1개이며 변경 없음.
 
 - CV01(0c090c37-6d46-46da-b8fa-ac008b958bb5)·CV02(d558f710-d4b3-4fbd-bbcc-5cb51b43d122): 720p로 접수·결제 완료, 마지막 정상 조회 in_progress. 이후 Higgsfield MCP HTTP 연결 오류가 반복되어 결과 URL 회수 대기. 배경6개 completed/URL 저장 완료. 중복 재생성 없음.
+
+- ART_02 완료: 네트워크 복구 후 기존 CV01·CV02 jobs 조회에서 모두 completed 확인. design/bg_video_urls.txt에 CV01·CV02 URL 추가·중복 없음 확인. 배경6개+추가2개 총8개 URL 확보. 새 생성·추가 결제·다운로드·sandbox_exec 없음.

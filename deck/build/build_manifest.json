@@ -35,20 +35,6 @@
     "s34": "T12",
     "s35": "T16"
   },
-  "pendingContentVideos": {
-    "cv01_condense.mp4": {
-      "slides": [
-        "s17"
-      ],
-      "fallback": "assets/img/paper/PA01.png"
-    },
-    "cv02_stage.mp4": {
-      "slides": [
-        "s20",
-        "s21"
-      ],
-      "fallback": "assets/img/paper/PA04.png"
-    }
-  },
+  "pendingContentVideos": {},
   "pendingPaper": []
 }
