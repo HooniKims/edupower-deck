@@ -215,3 +215,5 @@ REDESIGN_02 0~7절 및 감독 overlap 기준을 반영했다. 레이아웃·모�
 - ART_02 완료: 네트워크 복구 후 기존 CV01·CV02 jobs 조회에서 모두 completed 확인. design/bg_video_urls.txt에 CV01·CV02 URL 추가·중복 없음 확인. 배경6개+추가2개 총8개 URL 확보. 새 생성·추가 결제·다운로드·sandbox_exec 없음.
 
 - 발표대본 PDF 완료: 최신 story_data.json 원본 해시 보존, paras103문단 PDF 본문 대조 통과. render_story.py 인쇄 템플릿 수정·실행, 시스템 Chrome headless 출력. A4세로40쪽(표지1+장별36+예상질의응답3), Pretendard17pt 보통굵기, 클릭 색칩, 문서명 출처. 전체 텍스트 경계/금지문구 검사 통과, 대표6쪽 PNG 시각검수 잘림·겹침 없음. 루트 발표대본.pdf와 script 사본 동일 해시 확인.
+
+- 2026-11-02 08:47 KST: s32·s34 완료. codex 전용 래퍼 및 장별 CSS 추가. s32 원문 확대·실제 문장 형광펜·3단계 차별화, s34 질문/답신/양방향 레이저 경로당5.6초. 36장 빌드·시스템 Chrome 시각검수 완료, 페이지오류0·이탈후추가DOM0. 보호 파일 해시 동일. 상세 checks/codex-s32-s34/report.md.

@@ -11,3 +11,92 @@
 .s03-hl{position:absolute;left:3%;right:3%;background:rgba(214,168,74,.42);transform-origin:0 50%;mix-blend-mode:multiply;border-radius:3px}
 .s03-label{margin-top:16px;font-size:24px;font-weight:600;color:#686b63}
 .s03-label b{display:inline-block;margin-right:12px;padding:3px 12px;border-radius:4px;background:#1f5c5a;color:#fffdf8;font-weight:700}
+/* s04 사업 흐름: 단계별 박스 강조 (claude-s04.js) */
+.s04-x .timeline-track{gap:56px;top:150px}
+.s04-x .timeline-node{overflow:visible;border-width:2px;border-radius:8px;transform-origin:50% 50%}
+.s04-x .timeline-node span{font-weight:300;opacity:.75}
+.s04-x .s04-arrow{position:absolute;right:-50px;top:50%;width:44px;height:26px;transform:translateY(-50%);z-index:3}
+.s04-x .s04-arrow svg{width:100%;height:100%;overflow:visible}
+.s04-x .s04-arrow path{fill:none;stroke:#1f5c5a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.s04-x .s04-today{position:absolute;left:50%;top:-46px;transform:translateX(-50%);white-space:nowrap;font-size:20px;font-weight:700;color:#fffdf8;background:#e2725b;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(226,114,91,.35)}
+.s04-x .timeline-branches{bottom:auto;top:430px;left:80px;right:auto;gap:28px;justify-content:flex-start}
+.s04-x .timeline-branches p{margin:0;font-size:28px;font-weight:650;color:#c4553f;background:#fffdf8;border:2px solid #e2725b;border-radius:999px;padding:12px 26px;box-shadow:0 8px 18px rgba(226,114,91,.15)}
+.s04-x .s04-branch-lines{position:absolute;left:0;top:0;width:1712px;height:680px;overflow:visible;pointer-events:none}
+.s04-x .s04-branch-lines path{fill:none;stroke:#e2725b;stroke-width:2.5;stroke-dasharray:6 6}
+.s04-x .timeline-node span{color:inherit!important}
+.s04-x .timeline-branches{top:560px!important;left:230px!important}
+/* s07 레이저 (claude-s07.js) */
+.slide#s07 .network-node{z-index:2}
+.s07-laser{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.s07-glow{fill:none;stroke:#e2725b;stroke-width:26;stroke-linecap:round;opacity:.6;filter:url(#s07glow)}
+.s07-core{fill:none;stroke:#fffaf0;stroke-width:8;stroke-linecap:round}
+.s07-head{fill:#fffdf8;filter:url(#s07glow);stroke:#e2725b;stroke-width:4}
+/* 문서 카메라 실제 문장 형광펜 (claude-docfocus.js) */
+.document-camera .claude-hl{position:absolute;background:rgba(214,168,74,.42);mix-blend-mode:multiply;border-radius:3px;pointer-events:none;z-index:2;box-shadow:0 0 0 2px rgba(214,168,74,.35)}
+/* 20장 포스터 9.21 칸 */
+.claude-poster{position:absolute;z-index:7;pointer-events:none}
+.claude-poster-paper{position:relative;overflow:hidden;background:#fffdf8;border-radius:6px;box-shadow:0 1px 0 #e3ddcf,0 24px 60px rgba(60,50,30,.18)}
+.claude-poster-paper img{position:absolute;max-width:none}
+.claude-prow{position:absolute;left:26%;right:3%;background:rgba(226,114,91,.28);mix-blend-mode:multiply;transform-origin:0 50%;border-radius:3px}
+.claude-poster-label{margin-top:14px;font-size:22px;font-weight:600;color:#686b63}
+.claude-poster-label b{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:4px;background:#e2725b;color:#fffdf8}
+/* Codex: s32 original reflection crop and three distinct question stages. */
+#s32 .t11-morph{display:none}
+#s32 .codex32{position:absolute;left:104px;top:275px;width:1712px;height:680px;z-index:3;font-family:Pretendard,sans-serif}
+#s32 .cx32-flow{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:center;height:145px;gap:10px}
+#s32 .cx32-card{border:2px solid #ded9cb;border-radius:12px;padding:20px 20px;background:#fffdf8;transform-origin:center;box-shadow:0 12px 22px #26272410}
+#s32 .cx32-card small{display:block;font-size:23px;font-weight:500;margin-bottom:12px;opacity:.85}
+#s32 .cx32-card strong{display:block;font-size:43px;line-height:1.25;font-weight:750;white-space:nowrap;letter-spacing:-1.8px}
+#s32 .cx32-arrow{font-size:54px;text-align:center;color:#e2725b}
+#s32 .cx32-doc{position:absolute;left:0;top:185px;width:1712px;height:478px;background:#fffdf8;border:1px solid #d8d3c4;border-radius:9px;overflow:hidden;box-shadow:0 18px 35px #40362220}
+#s32 .cx32-doc-title{height:60px;padding:14px 26px;background:#f0ede3;color:#1f5c5a;font-size:25px;font-weight:700;border-bottom:1px solid #d8d3c4}
+#s32 .cx32-doc-title span{float:right;color:#686b63;font-weight:450}
+#s32 .cx32-viewport{position:absolute;left:24px;right:24px;top:76px;height:350px;overflow:hidden;background:white}
+#s32 .cx32-camera{position:absolute;left:0;top:0;width:1950px;height:2170px;transform-origin:0 0}
+#s32 .cx32-camera img{position:absolute;inset:0;width:1950px;height:2170px;max-width:none;max-height:none}
+#s32 .cx32-hl{position:absolute;z-index:2;background:#d6a84a60;mix-blend-mode:multiply;transform:scaleX(0);transform-origin:left center;border-radius:4px}
+#s32 .cx32-hl[data-line="own"],#s32 .cx32-hl[data-line="records"],#s32 .cx32-hl[data-line="writing"]{background:#e2725b55}
+/* Codex: s34 directionally separate routes. Labels mask the wire, never vice versa. */
+#s34 .network-wires{display:none}
+#s34 .network-stage{overflow:visible;contain:layout}
+#s34 .network-node{z-index:3;transform:none!important;font-size:57px;border-radius:12px}
+#s34 .network-node[data-node="0"]{left:1230px;right:auto;top:220px;width:360px;height:180px}
+#s34 .network-node[data-node="1"]{left:120px;right:auto;top:220px;width:360px;height:180px}
+#s34 .network-node[data-node="2"]{left:706px;right:auto;top:30px;width:300px;height:120px;font-size:48px}
+#s34 .network-node[data-node="3"]{left:706px;right:auto;top:490px;bottom:auto;width:300px;height:120px;font-size:48px}
+#s34 .cx34-laser{position:absolute;inset:0;width:1712px;height:680px;z-index:1;overflow:visible;pointer-events:none}
+#s34 .cx34-track{fill:none;stroke:#1f5c5a;stroke-width:3;stroke-linecap:round}
+#s34 .cx34-tail{fill:none;stroke:#e2725b;stroke-width:25;stroke-linecap:round;filter:url(#cx34-glow);opacity:.75}
+#s34 .cx34-core{fill:none;stroke:#e2725b;stroke-width:6;stroke-linecap:round}
+#s34 .cx34-head{fill:#fffdf8;stroke:#e2725b;stroke-width:4;filter:drop-shadow(0 0 8px #e2725b)}
+#s34 .cx34-caption{position:absolute;left:400px;top:278px;width:912px;text-align:center;font-size:30px;font-weight:650;color:#1f5c5a;z-index:4;pointer-events:none}
+/* Codex · s22: cell-level correction, isolated to this slide. */
+#s22 .morph-copy{top:268px;height:95px}
+#s22 .morph-copy h2{font-size:54px}
+#s22 .morph-media{top:440px;height:510px;gap:112px;padding:5px 0;overflow:visible;contain:layout}
+#s22 .morph-media figure{position:relative;width:800px;height:500px;padding:0;border:0;outline:2px solid #dedfd9;flex:none}
+#s22 .morph-media img{width:800px;height:500px}
+#s22 .codex22-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
+#s22 .codex22-note{position:absolute;left:135px;top:377px;color:#bd4937;font-size:28px;font-weight:700}
+#s22 .codex22-error{position:absolute;left:265px;width:150px;height:62px;border:4px solid #c54b3a;border-radius:7px;background:#e2725b0a;visibility:hidden}
+#s22 .codex22-mask{position:absolute;left:267px;width:150px;height:62px;background:#f4f7fa;visibility:hidden}
+#s22 .codex22-values{position:absolute;left:1283px;width:150px;height:62px;display:flex;align-items:center;background:#fffdf8;border:3px solid #1f5c5a;border-radius:7px;color:#1f5c5a;visibility:hidden;box-shadow:0 8px 20px #1f5c5a22}
+#s22 .codex22-values b{width:247px;flex:none;padding-left:10px;font-size:34px}
+#s22 .codex22-stamp{position:absolute;left:1100px;top:365px;padding:10px 25px;border:4px double #1f5c5a;border-radius:8px;color:#1f5c5a;background:#fffdf8;font-size:35px;visibility:hidden}
+#s22 .codex22-travel-arrow{position:absolute;left:917px;top:635px;font-size:75px;color:#e2725b;visibility:hidden}
+/* Codex · s28: separate copy, large source crop, and a bottom thumbnail strip. */
+#s28 .marquee-copy{left:104px;top:290px;width:490px;height:340px;text-align:left}
+#s28 .marquee-copy h2{font-size:76px;letter-spacing:-3px;line-height:1.18;margin-bottom:28px!important}
+#s28 .marquee-copy p{display:block;font-size:31px;margin:0 0 20px!important;line-height:1.5;word-break:keep-all}
+#s28 .marquee-window{top:890px;height:80px;display:block}
+#s28 .marquee-track{height:76px;gap:28px}
+#s28 .marquee-track figure{width:160px;height:76px;padding:3px}
+#s28 .marquee-track:nth-child(2){display:none}
+#s28 .codex28-stage{position:absolute;left:660px;top:268px;width:1156px;height:600px;z-index:5;pointer-events:none}
+#s28 .codex28-document{position:absolute;inset:0;margin:0;padding:0 24px 16px;background:#fffdf8;border:1px solid #dedfd9;border-radius:8px;box-shadow:0 15px 35px #26272420;visibility:hidden;overflow:hidden}
+#s28 .codex28-document figcaption{height:62px;margin:0 -24px 18px;padding:12px 24px;background:#1f5c5a;color:#fffdf8;font-size:28px;font-weight:700}
+#s28 .codex28-document figcaption b{margin-right:20px;color:#ffdf9c}
+#s28 .codex28-crop{position:relative;height:445px;width:1108px;overflow:hidden;background:white}
+#s28 .codex28-crop img{position:absolute;max-width:none;max-height:none}
+#s28 .codex28-document p{font-size:24px;line-height:1.4;margin:17px 0 0;color:#1f5c5a;font-weight:650}
+#s28 .codex28-topic{position:absolute;left:104px;top:672px;width:490px;padding:24px;border-left:6px solid #d6a84a;background:#fffdf8;font-size:40px;font-weight:750;line-height:1.35;word-break:keep-all;color:#1f5c5a;z-index:3}
