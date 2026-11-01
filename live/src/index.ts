@@ -32,7 +32,7 @@ export default {
         if(path==='/api/links'&&req.method==='GET') {
           if(!host)return fail('발표자 로그인이 필요합니다.',401);
           if(!env.VIEW_TOKEN||env.VIEW_TOKEN.length<32)return fail('VIEW_TOKEN 설정이 필요합니다.',503);
-          return json({view:'/view?k='+encodeURIComponent(env.VIEW_TOKEN)});
+          return json({view:'/view'});
         }
         if(path==='/api/rooms'&&req.method==='POST') {
           if(!host)return fail('발표자 로그인이 필요합니다.',401);
@@ -67,7 +67,8 @@ export default {
         return new Response(null,{status:303,headers:{...headers,Location:'/view','Set-Cookie':setCookie(req,'view',await issue(env.VIEW_TOKEN,'view',Date.now()+LIFE))}});
       }
       const authorized=!!host||!!await session(req,env,'audience')||!!await session(req,env,'view');
-      if(path==='/view'&&!authorized)return fail('열람 링크가 필요합니다.',403);
+      // 상시 열람: /view 주소만으로 누구나 열람(사용자 요청). 열람 세션 쿠키를 발급해 덱 자산 접근을 허용한다.
+      if(path==='/view'&&!authorized&&env.VIEW_TOKEN)return new Response(null,{status:303,headers:{...headers,Location:'/view','Set-Cookie':setCookie(req,'view',await issue(env.VIEW_TOKEN,'view',Date.now()+LIFE))}});
       // Exact shell allowlist. All other files, including fonts/media/HTML, fail closed.
       const publicFiles=new Set(['/app.js','/app.css','/vendor/qrcode.js']);
       const page=['/','/host','/view'].includes(path);

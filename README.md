@@ -2,7 +2,7 @@
 
 「AI 디지털 기반 글로벌 데이터 사이언스를 활용한 중3 융합 교육과정 모델 개발」 성과발표(30분, 36장) 모션그래픽 덱과 실시간 발표 앱입니다.
 
-- 운영 주소: https://edupower.alluser.kr (청중 입장) · `/host` (발표자) · `/view?k=…` (상시 열람)
+- 운영 주소: https://edupower.alluser.kr (청중 입장) · `/host` (발표자) · `/view` (상시 열람, 누구나)
 - 발표자 비밀번호·열람 토큰은 저장소에 없습니다. Cloudflare Worker secret(`HOST_PASSWORD`, `VIEW_TOKEN`)으로만 관리합니다.
 
 ## 폴더
