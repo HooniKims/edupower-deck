@@ -28,7 +28,7 @@
   // 동일한 점을 장 사이에 유지하며 옮긴다 (Shared Element Transition).
   const sharedPoint = document.createElement('i');
   sharedPoint.className = 'shared-point'; stage.appendChild(sharedPoint);
-  const CHAPTER_HAN = { ki: "起", seung: "承", jeon: "轉", gyeol: "結" };
+  const CHAPTER_NUMBER = { ki: "01", seung: "02", jeon: "03", gyeol: "04" };
 
   let cur = -1;
   let step = 0;
@@ -143,13 +143,29 @@
       steps: [],
     };
     scene.steps = factory(scene.ctxFor(false)) || [];
+    if (window.PaperBackground) cleanups.push(window.PaperBackground.mount(el, {instant: PRINT || instant}));
 
     if (targetStep < 0) targetStep = scene.steps.length - 1;
     targetStep = Math.max(0, Math.min(scene.steps.length - 1, targetStep));
     for (let i = 0; i <= targetStep; i++) runStep(i, instant || i < targetStep);
     step = targetStep;
 
-    if (!instant) gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" });
+    // Four paper transitions; GSAP context restores every property on leave.
+    const transitionKind = ['paper-wipe','zoom-blur','paper-rise','dissolve'][index % 4];
+    el.dataset.transition = transitionKind;
+    if (!instant && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const entrances = {
+        'paper-wipe': {clipPath:'polygon(0 0, 0 0, 3% 15%, 0 32%, 2% 51%, 0 70%, 3% 88%, 0 100%, 0 100%)',x:-18,opacity:.8},
+        'zoom-blur': {scale:1.035,filter:'blur(7px)',opacity:.3},
+        'paper-rise': {y:48,rotation:.35,opacity:0},
+        'dissolve': {opacity:0,filter:'blur(2px)'}
+      };
+      gctx.add(() => gsap.fromTo(el, entrances[transitionKind], {
+        x:0,y:0,scale:1,rotation:0,opacity:1,filter:'blur(0px)',
+        clipPath:'polygon(0 0, 100% 0, 100% 15%, 100% 32%, 100% 51%, 100% 70%, 100% 88%, 100% 100%, 0 100%)',
+        duration:transitionKind==='paper-wipe'?.85:.7,ease:'power3.out',clearProps:'transform,filter,clipPath'
+      }));
+    }
     updateHud();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const actIndex = ['ki','seung','jeon','gyeol'].indexOf(el.dataset.act);
@@ -184,10 +200,10 @@
     home.classList.toggle("on", cur > 0);
     stage.classList.toggle("dark-hud", el.classList.contains("dark"));
     if (chip) {
-      const han = CHAPTER_HAN[el.dataset.chapter] || "";
-      chip.textContent = han;
+      const chapterNumber = CHAPTER_NUMBER[el.dataset.chapter] || "";
+      chip.textContent = chapterNumber;
       chip.style.color = getComputedStyle(el).getPropertyValue("--chapter");
-      chip.style.visibility = han && !el.hasAttribute("data-no-chip") ? "visible" : "hidden";
+      chip.style.visibility = chapterNumber && !el.hasAttribute("data-no-chip") ? "visible" : "hidden";
     }
     if (notesPanel) {
       const n = el.querySelector(".notes");

@@ -1,0 +1,517 @@
+{
+  "design": "REDESIGN_02 sections 0-6",
+  "scope": "29 general scenes; signature animations remain Claude owned",
+  "skills": [
+    "gsap",
+    "motion-graphics",
+    "css-animations",
+    "animejs"
+  ],
+  "application": "Interactive HTML deck uses existing GSAP engine; video rendering and HyperFrames initialization are not applicable. Transform/opacity choreography, finite emphasis, deterministic values, lifecycle cleanup and reduced motion principles applied.",
+  "sourceSha256": "6c4bb60fa974b7f94db7d79ff5b6b2927db85e90e85e23f94ac6af5ffdcf99c7",
+  "scenes": [
+    {
+      "id": "s03",
+      "layout": "T15",
+      "steps": 3,
+      "entrance": "image-mask-typo-wipe-weight",
+      "emphasis": "paper-displacement-art-pan-letter-spread",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".mask-word",
+        ".media-zone"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s04",
+      "layout": "T7",
+      "steps": 3,
+      "entrance": "horizontal-timeline-spring",
+      "emphasis": "svg-path-travel-progress",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".timeline-track",
+        ".timeline-node",
+        ".travel-path",
+        ".travel-dot"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s05",
+      "layout": "T16",
+      "steps": 2,
+      "entrance": "alternating-word-stack-clip",
+      "emphasis": "variable-weight-wave",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".stack-line"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s06",
+      "layout": "T3",
+      "steps": 3,
+      "entrance": "diagonal-clip-image-scale",
+      "emphasis": "character-typewriter",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".media-zone img",
+        ".text-zone .motion-text"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s07",
+      "layout": "T12",
+      "steps": 3,
+      "entrance": "network-node-elastic-stagger",
+      "emphasis": "svg-line-draw-path-travel",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".network-node",
+        ".network-line",
+        ".network-dot"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s09",
+      "layout": "T2",
+      "steps": 3,
+      "entrance": "paper-camera-pan-zoom",
+      "emphasis": "mustard-line-draw-quote-wipe",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".document-camera",
+        ".document-highlight",
+        ".quote-card"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s10",
+      "layout": "T6",
+      "steps": 3,
+      "entrance": "fan-card-perspective-stagger",
+      "emphasis": "shared-card-focus-tilt-paper-displacement",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".paper-card"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s11",
+      "layout": "T17",
+      "steps": 3,
+      "entrance": "chat-bubble-back-pop",
+      "emphasis": "typing-dots-and-turn-taking",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".chat-bubble",
+        ".typing-dot"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s12",
+      "layout": "T9",
+      "steps": 3,
+      "entrance": "vertical-quote-circle-reveal",
+      "emphasis": "spotlight-travel-word-emphasis",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".spotlight-disc",
+        ".t9-quote blockquote"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s13",
+      "layout": "T4",
+      "steps": 3,
+      "entrance": "digit-strip-expo-roll",
+      "emphasis": "orbit-label-settle-variable-weight",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".count",
+        ".orbit-label"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s14",
+      "layout": "T2",
+      "steps": 3,
+      "entrance": "paper-camera-pan-zoom",
+      "emphasis": "mustard-line-draw-decision-typewriter",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".document-camera",
+        ".document-highlight",
+        ".quote-card"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s15",
+      "layout": "T11",
+      "steps": 3,
+      "entrance": "before-clip-reveal",
+      "emphasis": "after-text-scramble-arrow-draw",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".morph-before",
+        ".morph-after",
+        ".morph-arrow"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s16",
+      "layout": "T13",
+      "steps": 3,
+      "entrance": "word-segment-reading",
+      "emphasis": "mustard-karaoke-weight-highlight",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".reading-copy"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s17",
+      "layout": "T8",
+      "steps": 3,
+      "entrance": "mosaic-scale-stagger-kenburns",
+      "emphasis": "media-zone-fullscreen-FLIP",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".mosaic-item"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s18",
+      "layout": "T10",
+      "steps": 3,
+      "entrance": "measured-path-draw",
+      "emphasis": "value-count-region-highlight",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".chart-line",
+        ".count"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s20",
+      "layout": "T15",
+      "steps": 3,
+      "entrance": "image-mask-typo-wipe-weight",
+      "emphasis": "paper-displacement-art-pan-letter-spread",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".mask-word",
+        ".media-zone"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s21",
+      "layout": "T7",
+      "steps": 3,
+      "entrance": "vertical-timeline-spring",
+      "emphasis": "svg-path-travel-progress",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".timeline-track",
+        ".timeline-node",
+        ".travel-path",
+        ".travel-dot"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s22",
+      "layout": "T11",
+      "steps": 3,
+      "entrance": "before-clip-reveal",
+      "emphasis": "after-text-scramble-arrow-draw",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".morph-before",
+        ".morph-after",
+        ".morph-arrow"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s23",
+      "layout": "T18",
+      "steps": 3,
+      "entrance": "scattered-card-settle",
+      "emphasis": "two-column-sort-weight-border",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".sort-item"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s25",
+      "layout": "T1",
+      "steps": 3,
+      "entrance": "letter-3d-expo-stagger",
+      "emphasis": "variable-weight-sine-wave",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".kinetic-copy .motion-text"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s26",
+      "layout": "T19",
+      "steps": 3,
+      "entrance": "handwriting-source-reveal",
+      "emphasis": "loupe-pan-zoom-note-typewriter",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".loupe-source",
+        ".loupe-lens"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s27",
+      "layout": "T13",
+      "steps": 3,
+      "entrance": "word-segment-reading",
+      "emphasis": "coral-karaoke-weight-highlight",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".reading-copy"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s28",
+      "layout": "T5",
+      "steps": 3,
+      "entrance": "opposing-marquee-fade",
+      "emphasis": "declaration-weight-wipe-hover-speed",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".marquee-track",
+        ".text-zone .motion-text"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s30",
+      "layout": "T6",
+      "steps": 3,
+      "entrance": "six-card-grid-3d-flip-stagger",
+      "emphasis": "shared-card-focus-tilt-paper-displacement",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".paper-card"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s31",
+      "layout": "T14",
+      "steps": 5,
+      "entrance": "evidence-chip-back-pop",
+      "emphasis": "check-draw-glow-36-paper-confetti",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".matrix-row",
+        ".evidence-chip",
+        ".row-check"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s32",
+      "layout": "T11",
+      "steps": 3,
+      "entrance": "before-clip-reveal",
+      "emphasis": "after-text-scramble-arrow-draw",
+      "background": "wave",
+      "transition": "dissolve",
+      "selectors": [
+        ".morph-before",
+        ".morph-after",
+        ".morph-arrow"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s33",
+      "layout": "T3",
+      "steps": 3,
+      "entrance": "diagonal-clip-image-scale",
+      "emphasis": "character-typewriter",
+      "background": "flow",
+      "transition": "paper-wipe",
+      "selectors": [
+        ".media-zone img",
+        ".text-zone .motion-text"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s34",
+      "layout": "T12",
+      "steps": 3,
+      "entrance": "network-node-elastic-stagger",
+      "emphasis": "international-arc-question-reply-travel",
+      "background": "network",
+      "transition": "zoom-blur",
+      "selectors": [
+        ".network-node",
+        ".network-line",
+        ".network-dot"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    },
+    {
+      "id": "s35",
+      "layout": "T16",
+      "steps": 3,
+      "entrance": "class-action-alternating-stack-clip",
+      "emphasis": "variable-weight-wave",
+      "background": "mesh",
+      "transition": "paper-rise",
+      "selectors": [
+        ".stack-line"
+      ],
+      "runtimeSource": "deck/js/scenes-research.js",
+      "motionKinds": 3,
+      "reducedMotion": "instant final state; no ambient loops",
+      "cleanup": "onLeave kills animations, removes events; engine restores template"
+    }
+  ],
+  "uniqueCombinations": 29,
+  "storySourceSha256": "b213b056c36da5335ba3c30b3ec0d9aecd033129c004e6a5419a762469b96c0c",
+  "contentVideoBehavior": {
+    "s17": "cv01 starts only after reveal timeline completes; silent loop; paused on leave; PA01 fallback",
+    "s20": "cv02 is displayed only after loadeddata and successful playback through offscreen canvas alpha text mask; source PA04 text remains fallback; instant/reduced/error pause and hide video",
+    "s21": "common background handler owned by root"
+  }
+}

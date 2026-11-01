@@ -1,0 +1,1307 @@
+{
+  "design": "REDESIGN_02",
+  "coordinateSpace": "1920x1080",
+  "enforcement": "All named zones clip overflow; masks and lens stay inside their media envelopes. Backgrounds excluded.",
+  "slides": [
+    {
+      "id": "s03",
+      "layout": "T15",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            130
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".mask-copy",
+          "rect": [
+            104,
+            200,
+            1712,
+            660
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".mask-evidence",
+          "rect": [
+            104,
+            865,
+            1712,
+            95
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "layout": "T7",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".timeline-window",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "layout": "T16",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".stack-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "layout": "T3",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            1080,
+            64,
+            736,
+            280
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".split-media",
+          "rect": [
+            104,
+            120,
+            900,
+            830
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".split-copy",
+          "rect": [
+            1080,
+            380,
+            736,
+            570
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "layout": "T12",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".network-stage",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "layout": "T2",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            1150,
+            64,
+            666,
+            270
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".document-theater",
+          "rect": [
+            104,
+            120,
+            990,
+            830
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".quote-stack",
+          "rect": [
+            1150,
+            370,
+            666,
+            580
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "layout": "T6",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".card-grid",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "layout": "T17",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".chat-stage",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "layout": "T9",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".spotlight-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "layout": "T4",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".number-stage",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "layout": "T2",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            1150,
+            64,
+            666,
+            270
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".document-theater",
+          "rect": [
+            104,
+            120,
+            990,
+            830
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".quote-stack",
+          "rect": [
+            1150,
+            370,
+            666,
+            580
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "layout": "T11",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".morph-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".morph-media",
+          "rect": [
+            104,
+            520,
+            1712,
+            440
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "layout": "T13",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".reading-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "layout": "T8",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".mosaic-grid",
+          "rect": [
+            104,
+            280,
+            1712,
+            570
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".mosaic-caption",
+          "rect": [
+            104,
+            875,
+            1712,
+            85
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "layout": "T10",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".charts",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "layout": "T15",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            130
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".mask-copy",
+          "rect": [
+            104,
+            220,
+            1000,
+            500
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".mask-labels",
+          "rect": [
+            1150,
+            280,
+            666,
+            440
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".mask-evidence",
+          "rect": [
+            104,
+            760,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "layout": "T7",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".timeline-window",
+          "rect": [
+            104,
+            280,
+            750,
+            680
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".cue-documents",
+          "rect": [
+            920,
+            280,
+            896,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "layout": "T11",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".morph-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".morph-media",
+          "rect": [
+            104,
+            520,
+            1712,
+            440
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "layout": "T18",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".sort-stage",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "layout": "T1",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".kinetic-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "layout": "T19",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".loupe-stage",
+          "rect": [
+            104,
+            280,
+            1000,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".loupe-notes",
+          "rect": [
+            1160,
+            280,
+            656,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "layout": "T13",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".reading-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s28",
+      "layout": "T5",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".marquee-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            300
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".marquee-window",
+          "rect": [
+            104,
+            620,
+            1712,
+            340
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s30",
+      "layout": "T6",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".card-grid",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s31",
+      "layout": "T14",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".matrix-table",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s32",
+      "layout": "T11",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".morph-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".morph-media",
+          "rect": [
+            104,
+            520,
+            1712,
+            440
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s33",
+      "layout": "T3",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            1080,
+            64,
+            736,
+            280
+          ]
+        },
+        {
+          "kind": "media",
+          "selector": ".split-media",
+          "rect": [
+            104,
+            120,
+            900,
+            830
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".split-copy",
+          "rect": [
+            1080,
+            380,
+            736,
+            570
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s34",
+      "layout": "T12",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".network-stage",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s35",
+      "layout": "T16",
+      "bounds": [
+        1920,
+        1080
+      ],
+      "zones": [
+        {
+          "kind": "text",
+          "selector": ".slide-head",
+          "rect": [
+            104,
+            64,
+            1712,
+            200
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".stack-copy",
+          "rect": [
+            104,
+            280,
+            1712,
+            680
+          ]
+        },
+        {
+          "kind": "text",
+          "selector": ".source-line",
+          "rect": [
+            104,
+            990,
+            1712,
+            48
+          ]
+        }
+      ]
+    }
+  ]
+}

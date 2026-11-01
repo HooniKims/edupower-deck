@@ -1,7 +1,7 @@
 /*
  * 시그니처 장면 (Claude 제작)
  *  - sig-opening : 데이터 입자 → 질문 스크램블 → 입자가 모여 제목 글자를 이룸 → 팀 소개
- *  - sig-chapter : 起承轉結 막 전환 (패널 와이프 + 한자 획 그리기 + 4막 진행선)
+ *  - sig-chapter : 막 전환 01~04 (종이 패널 와이프 + 초대형 숫자 획 그리기 + 4막 진행선)
  *  - sig-climax  : 실제 학생 질문(타자기) → 국어 교사의 깨달음(단어별 점등) → 빛 스윕
  *  - sig-ending  : 첫 질문이 답으로 스크램블 모핑 → 마지막 문장 스프링 착지 → 절제된 입자 축포
  *
@@ -67,7 +67,7 @@
   /* ------------------------------------------------------------------ */
   /* 데이터 입자장: 떠다니기(drift) ↔ 글자 모양으로 모이기(form)         */
   /* ------------------------------------------------------------------ */
-  function field(canvas, { count = 900, color = "#9fe8ff", accent = "#ffffff" } = {}) {
+  function field(canvas, { count = 900, color = "#1f5c5a", accent = "#e2725b", link = "31,92,90" } = {}) {
     const W = 1920, H = 1080, DPR = Math.min(2, devicePixelRatio || 1);
     canvas.width = W * DPR; canvas.height = H * DPR;
     const g = canvas.getContext("2d");
@@ -80,7 +80,7 @@
     const state = { form: 0, link: 0, alpha: 1, burst: 0 };
     let raf = 0, targets = null;
 
-    function sampleText(lines, { font = "900 150px Paperlogy", lineH = 170, cx = W / 2, cy = H / 2, gap = 7 } = {}) {
+    function sampleText(lines, { font = "900 150px Pretendard", lineH = 170, cx = W / 2, cy = H / 2, gap = 7 } = {}) {
       const off = document.createElement("canvas"); off.width = W; off.height = H;
       const o = off.getContext("2d");
       o.fillStyle = "#fff"; o.font = font; o.textAlign = "center"; o.textBaseline = "middle";
@@ -113,7 +113,7 @@
           for (let j = i + step; j < Math.min(P.length, i + 60); j += step) {
             const b = P[j], dx = a.dx - b.dx, dy = a.dy - b.dy, d2 = dx * dx + dy * dy;
             if (d2 < 9000) {
-              g.strokeStyle = `rgba(159,232,255,${(1 - d2 / 9000) * 0.28 * state.link * state.alpha})`;
+              g.strokeStyle = `rgba(${link},${(1 - d2 / 9000) * 0.32 * state.link * state.alpha})`;
               g.beginPath(); g.moveTo(a.dx, a.dy); g.lineTo(b.dx, b.dy); g.stroke();
             }
           }
@@ -137,10 +137,10 @@
 
   /* 막(act) 메타 */
   const ACTS = {
-    ki:    { han: "起", n: "01", en: "WHY",     color: "#7c9bff" },
-    seung: { han: "承", n: "02", en: "HOW",     color: "#33e1d0" },
-    jeon:  { han: "轉", n: "03", en: "TURN",    color: "#f4ff6a" },
-    gyeol: { han: "結", n: "04", en: "NEXT",    color: "#ffb35c" },
+    ki:    { n: "01", en: "WHY",    color: "#1f5c5a" },
+    seung: { n: "02", en: "DESIGN", color: "#6f7f62" },
+    jeon:  { n: "03", en: "LISTEN", color: "#e2725b" },
+    gyeol: { n: "04", en: "NEXT",   color: "#c99a3a" },
   };
   const ORDER = ["ki", "seung", "jeon", "gyeol"];
 
@@ -189,7 +189,7 @@
             }, 0);
           }
           if (titleLines.length) {
-            fx.sampleText(titleLines, { font: `900 ${c.el.dataset.formSize || 150}px Paperlogy`, lineH: (+c.el.dataset.formSize || 150) * 1.15, gap: 5 });
+            fx.sampleText(titleLines, { font: `900 ${c.el.dataset.formSize || 150}px Pretendard`, lineH: (+c.el.dataset.formSize || 150) * 1.15, gap: 5 });
             tl.to(fx.state, { form: 1, link: 1, duration: 2.2, ease: "power2.inOut" }, 0.4);
             tl.to(fx.state, { alpha: 0.16, duration: 0.9 }, 3.4);
           }
@@ -220,18 +220,18 @@
       const hanBox = c.$(".sig-han");
       if (hanBox && !hanBox.querySelector("svg")) {
         hanBox.innerHTML = `<svg viewBox="0 0 1000 1000" aria-hidden="true">
-          <text class="han-stroke" x="500" y="540" text-anchor="middle" dominant-baseline="middle">${act.han}</text>
-          <text class="han-fill" x="500" y="540" text-anchor="middle" dominant-baseline="middle">${act.han}</text></svg>
-          <span class="sr">${act.han}</span>`;
+          <text class="han-stroke" x="500" y="560" text-anchor="middle" dominant-baseline="middle">${act.n}</text>
+          <text class="han-fill" x="500" y="560" text-anchor="middle" dominant-baseline="middle">${act.n}</text></svg>
+          <span class="sr">${act.n}막</span>`;
       }
       // 4막 진행선
       if (!c.$(".sig-acts")) {
         const nav = document.createElement("ol");
         nav.className = "sig-acts";
-        nav.innerHTML = ORDER.map((k) => `<li class="${k === c.el.dataset.act ? "on" : ""} ${ORDER.indexOf(k) < ORDER.indexOf(c.el.dataset.act) ? "done" : ""}" style="--c:${ACTS[k].color}"><b>${ACTS[k].han}</b><span>${ACTS[k].en}</span></li>`).join("") + `<i class="rail"><i class="fill"></i></i>`;
+        nav.innerHTML = ORDER.map((k) => `<li class="${k === c.el.dataset.act ? "on" : ""} ${ORDER.indexOf(k) < ORDER.indexOf(c.el.dataset.act) ? "done" : ""}" style="--c:${ACTS[k].color}"><b>${ACTS[k].n}</b><span>${ACTS[k].en}</span></li>`).join("") + `<i class="rail"><i class="fill"></i></i>`;
         c.el.appendChild(nav);
         const n = document.createElement("div");
-        n.className = "sig-actno"; n.textContent = `ACT ${act.n}`;
+        n.className = "sig-actno"; n.textContent = `PART ${act.n}`;
         c.el.appendChild(n);
         const w = document.createElement("div");
         w.className = "sig-wipe"; w.innerHTML = "<i></i><i></i><i></i>";
@@ -270,7 +270,7 @@
 
     /* ================================================================ */
     "sig-climax"(c) {
-      const fx = field(c.$(".sig-field"), { count: REDUCED ? 250 : 700, color: "#f4ff6a", accent: "#ffffff" });
+      const fx = field(c.$(".sig-field"), { count: REDUCED ? 250 : 700, color: "#e2725b", accent: "#1f5c5a", link: "226,114,91" });
       c.onLeave(() => fx.stop());
       const bq = c.$(".sig-quote blockquote");
       const hasMorph = bq && bq.dataset.to;
@@ -296,7 +296,7 @@
           const tl = gsap.timeline();
           const caret = q.querySelector(".caret"); if (caret) caret.remove();
           const from = q.textContent, to = q.dataset.to;
-          tl.to(q, { color: "#f4ff6a", duration: 0.5 }, 0);
+          tl.to(q, { color: "#c4553f", duration: 0.5 }, 0);
           tl.add(scramble(q, to, { duration: 1.8, from }), 0);
           tl.fromTo(x.$$(".sig-evidence"), { autoAlpha: 0, scale: 0.6, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: "back.out(2)" }, 1.6);
           tl.to(fx.state, { link: 0.6, alpha: 0.5, duration: 1.2 }, 0.4);
@@ -326,7 +326,7 @@
           const tl = gsap.timeline();
           const em = x.$$(".sig-insight em");
           tl.to(fx.state, { alpha: 0.9, duration: 0.6 }, 0);
-          tl.fromTo(em, { "--hl": "0%", color: "#f4ff6a" }, { "--hl": "100%", color: "#0a0d18", duration: 0.9, ease: "power2.inOut", stagger: 0.25 }, 0);
+          tl.fromTo(em, { "--hl": "0%", color: "#c4553f" }, { "--hl": "100%", color: "#262724", duration: 0.9, ease: "power2.inOut", stagger: 0.25 }, 0);
           tl.fromTo(em, { scale: 1 }, { scale: 1.08, duration: 0.5, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.25 }, 0.3);
           tl.fromTo(x.$(".sig-sweep"), { autoAlpha: 1, xPercent: -120 }, { xPercent: 120, duration: 1.4, ease: "power2.inOut" }, 0.2);
           tl.to(x.$(".sig-sweep"), { autoAlpha: 0, duration: 0.2 });
@@ -337,7 +337,7 @@
 
     /* ================================================================ */
     "sig-ending"(c) {
-      const fx = field(c.$(".sig-field"), { count: REDUCED ? 300 : 900, color: "#ffb35c", accent: "#ffffff" });
+      const fx = field(c.$(".sig-field"), { count: REDUCED ? 300 : 900, color: "#c99a3a", accent: "#1f5c5a", link: "201,154,58" });
       c.onLeave(() => fx.stop());
       return [
         // 0: 첫 질문이 다시 떠오른다
@@ -361,7 +361,7 @@
           const tl = gsap.timeline();
           if (q && q.dataset.to) {
             settle(q, q.dataset.from);
-            tl.to(q, { color: css(c.el, "--sig-warm", "#ffb35c"), duration: 0.6 }, 0);
+            tl.to(q, { color: css(c.el, "--sig-warm", "#c4553f"), duration: 0.6 }, 0);
             tl.add(scramble(q, q.dataset.to, { duration: 1.8, from: q.dataset.from || q.textContent }), 0);
           }
           return tl;

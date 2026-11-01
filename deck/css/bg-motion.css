@@ -1,0 +1,18 @@
+/* Cream paper and graphite: no external textures or CDN assets. */
+.bg-motion{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#f7f5ef;isolation:isolate}
+.bg-motion>canvas,.bg-motion>video,.bg-motion>img,.bg-motion>i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bg-canvas{opacity:.19;mix-blend-mode:multiply}
+.bg-video{object-fit:cover;opacity:0;transition:opacity 1.1s ease;filter:saturate(.7)}
+.bg-motion.has-video .bg-video{opacity:.3}
+.bg-motion.has-video .bg-canvas{opacity:.07}
+.bg-light{background:linear-gradient(100deg,#f7f5efb8 3%,#f7f5ef52 50%,#f7f5ef8f 100%),radial-gradient(ellipse at center,transparent 45%,#625a4222 100%);z-index:1}
+.bg-fibers{opacity:.12;background:repeating-linear-gradient(7deg,transparent 0 3px,#857a5313 4px,transparent 5px 9px),repeating-linear-gradient(93deg,transparent 0 17px,#7b714615 18px,transparent 19px 24px);z-index:2}
+.bg-grain{opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23262724' filter='url(%23n)' opacity='.8' d='M0 0h256v256H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;z-index:3}
+@media(prefers-reduced-motion:reduce){.bg-motion>*{transition:none!important;animation:none!important}}
+
+.bg-motion[data-running="true"] .bg-light{animation:paper-light-drift 18s ease-in-out 120 alternate both}
+.bg-motion[data-running="false"] .bg-light{animation-play-state:paused}
+@keyframes paper-light-drift{from{transform:translateX(-1.5%) scale(1.04);opacity:.75}to{transform:translateX(1.5%) scale(1.04);opacity:1}}
+@media(prefers-reduced-motion:reduce){.bg-motion .bg-light{animation:none!important}}
+
+.bg-poster{object-fit:cover;opacity:.26;mix-blend-mode:multiply}.bg-motion.has-poster .bg-canvas{opacity:.06}.bg-motion.has-video .bg-poster{opacity:0}

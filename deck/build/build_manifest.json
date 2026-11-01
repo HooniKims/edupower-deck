@@ -1,20 +1,54 @@
 {
+  "design": "REDESIGN_02",
   "source": "_orchestration/storyboard/story_data.json",
-  "sha256": "19b491f3c1d95f550c2f2b842aac1f2dee6edcbb093a59b2850cd1217b976dda",
+  "sha256": "d3060808b9666f325b770c691c2b44a5d299f9d04cdf0f27ff1cdf3f20fdfe07",
   "slides": 36,
   "steps": 103,
-  "images": [
-    "G01",
-    "G02",
-    "G03",
-    "G04",
-    "G05",
-    "G06",
-    "G07",
-    "G08",
-    "G09",
-    "G10",
-    "G11",
-    "G12"
-  ]
+  "layouts": {
+    "s03": "T15",
+    "s04": "T7",
+    "s05": "T16",
+    "s06": "T3",
+    "s07": "T12",
+    "s09": "T2",
+    "s10": "T6",
+    "s11": "T17",
+    "s12": "T9",
+    "s13": "T4",
+    "s14": "T2",
+    "s15": "T11",
+    "s16": "T13",
+    "s17": "T8",
+    "s18": "T10",
+    "s20": "T15",
+    "s21": "T7",
+    "s22": "T11",
+    "s23": "T18",
+    "s25": "T1",
+    "s26": "T19",
+    "s27": "T13",
+    "s28": "T5",
+    "s30": "T6",
+    "s31": "T14",
+    "s32": "T11",
+    "s33": "T3",
+    "s34": "T12",
+    "s35": "T16"
+  },
+  "pendingContentVideos": {
+    "cv01_condense.mp4": {
+      "slides": [
+        "s17"
+      ],
+      "fallback": "assets/img/paper/PA01.png"
+    },
+    "cv02_stage.mp4": {
+      "slides": [
+        "s20",
+        "s21"
+      ],
+      "fallback": "assets/img/paper/PA04.png"
+    }
+  },
+  "pendingPaper": []
 }

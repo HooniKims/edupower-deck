@@ -1,7 +1,5 @@
-/* Claude QA 수정 (2026-11-02): 문서 무대가 제목을 가리지 않게 축소·하향 (내부 확대 계산은 864px 기준 그대로) */
-.document-theater{top:240px!important;transform:rotate(1.2deg) scale(.86)!important;transform-origin:100% 0!important}
-.slide-head{z-index:9}
-.quote-card.verbatim p{font-size:46px;line-height:1.42;letter-spacing:-1px}
-.quote-card p{font-size:58px}
-.mega-key{opacity:.92!important}
-.poster-hero{top:240px!important;height:760px!important}
+/* Claude QA 보정 (설계서02 검수, 2026-11-02) — 마지막에 로드 */
+.slide[data-scene="sig-opening"] .sig-title{word-break:keep-all;right:480px;font-size:86px}
+.content-video-frame{position:relative}
+.content-video-frame .ai-tag{position:absolute;left:10px;bottom:10px;font-size:15px;font-weight:600;background:#fffdf8e6;color:#686b63;padding:4px 10px;border-radius:4px;z-index:3}
+.matrix-row .evidence-chip{color:#262724!important;opacity:1!important;font-size:24px;line-height:1.45}

@@ -1,6 +1,8 @@
 from pathlib import Path
 import json,html,re,unicodedata as U,hashlib,collections
 R=Path.cwd(); O=R/'_orchestration'; S=O/'storyboard'; P=O/'script';d=json.loads((S/'story_data.json').read_text());slides=d['slides']
+ACTLAB={'起':'01막','承':'02막','轉':'03막','結':'04막'}
+def AL(s):return ACTLAB.get(s['act'],s['act'])
 def esc(x):return html.escape(str(x),quote=True)
 def mdref(r):return f"[{r['id']} · {U.normalize('NFC',Path(r['path']).name)}](<{r['path']}>) {r.get('location','')}"
 def timefmt(s):return f'{int(s)//60:02}:{int(s)%60:02}'
@@ -48,7 +50,7 @@ for b,name in enumerate(d['meta']['blocks'],1):
 intro+='''
 ## 장면 공통 기준
 
-Paperlogy 100~900을 쓴다. 시그니처의 폰트 패밀리는 정확히 `Paperlogy`다. 막 강조색은 起 `#7c9bff`, 承 `#33e1d0`, 轉 `#f4ff6a`, 結 `#ffb35c`다. 밝은 바탕의 본문은 `#102D3E`로 둔다.
+Pretendard 가변 굵기(45~920)를 쓴다. 종이 질감 바탕(크림)에 흑연색 글자, 막 강조색은 01 청록 `#1f5c5a`, 02 세이지 `#6f7f62`, 03 코랄 `#e2725b`, 04 머스터드 `#d6a84a`다.
 
 각 장 첫 1~2초에 대형 문구나 짧은 동작으로 시선을 모은 뒤 읽는 상태에서 멈춘다. 핵심 문장 하나와 보조 2~3개 이내다. 원문 문서도 한 번에 전체 쪽을 읽게 하지 않고 필요한 구간을 확대한다. 출처는 고정한다. 직접 인용의 글자·수치에는 Text Scramble을 쓰지 않는다. 장 이탈 때 타임라인·루프를 정리한다.
 
@@ -62,11 +64,11 @@ Paperlogy 100~900을 쓴다. 시그니처의 폰트 패밀리는 정확히 `Pape
 |---|---|---|---|---:|---|
 '''
 for s in slides:
- s['start_seconds']=cumulative;intro+=f"| {s['number']:02} | {timefmt(cumulative)}~{timefmt(cumulative+s['seconds'])} | {s['act']} · {s['block']} | {s['title']} | {s['seconds']}초 | {len(s['steps'])}/{s['internal_clicks']} |\n";cumulative+=s['seconds']
+ s['start_seconds']=cumulative;intro+=f"| {s['number']:02} | {timefmt(cumulative)}~{timefmt(cumulative+s['seconds'])} | {AL(s)} · {s['block']} | {s['title']} | {s['seconds']}초 | {len(s['steps'])}/{s['internal_clicks']} |\n";cumulative+=s['seconds']
 md=intro+'\n## 장별 명세\n'
 for s in slides:
  md+=f"\n### {s['number']:02}. {s['title']} (`{s['id']}`)\n\n"
- md+=f"- 막·블록: {s['act']} / {s['block']} {d['meta']['blocks'][s['block']-1]}\n- 장면: `{s['scene']}` · {len(s['steps'])}단계 · 내부 클릭 {s['internal_clicks']}회\n- 시간: {s['seconds']}초 (본문 {s['spoken_chars']}자, 낭독 {s['speech_seconds_at_300']}초 + 쉼·조작 {s['pause_control_seconds']}초)\n- 화면 핵심: **{s['screen']}**\n- 화면 보조: {' / '.join(s['sub'])}\n- 첫 1~2초 훅: {s['hook']}\n- 비주얼: {s['visual']}\n- 모션 용어: {', '.join(s['motions'])}\n- 생성 이미지: {s['image']}\n- 모션 감소: {s['reduced_motion']}\n"
+ md+=f"- 막·블록: {AL(s)} / {s['block']} {d['meta']['blocks'][s['block']-1]}\n- 장면: `{s['scene']}` · {len(s['steps'])}단계 · 내부 클릭 {s['internal_clicks']}회\n- 시간: {s['seconds']}초 (본문 {s['spoken_chars']}자, 낭독 {s['speech_seconds_at_300']}초 + 쉼·조작 {s['pause_control_seconds']}초)\n- 화면 핵심: **{s['screen']}**\n- 화면 보조: {' / '.join(s['sub'])}\n- 첫 1~2초 훅: {s['hook']}\n- 비주얼: {s['visual']}\n- 모션 용어: {', '.join(s['motions'])}\n- 생성 이미지: {s['image']}\n- 모션 감소: {s['reduced_motion']}\n"
  if s['assets']:md+='- 사용 파일: '+ '; '.join(f"`{a['id']}`: `{a['path']}` ({a['status']})" for a in s['assets'])+'\n'
  md+='- 출처: '+'; '.join(mdref(r) for r in s['refs'])+'\n'
  if s.get('purpose_tags'):md+='- 하단 목적·심사 태그: '+' / '.join(s['purpose_tags'])+'\n'
@@ -92,32 +94,32 @@ md+=f'\n## 모션 사용 계획\n\n{len(motions)}개 용어를 장별로 배정�
 for m in motions:md+=f"| {m} | {', '.join(str(s['number']) for s in slides if m in s['motions'])} |\n"
 (S/'storyboard.md').write_text(md)
 # 인쇄 원고
-script=f'''# 발표대본 초안
+script=f'''# 발표대본
 
 발표자: 국어 교사 김형훈 · 36장 · 30분 · 본문 {total:,}자
 
-GATE 1 검토용이다. s24는 강미선 9월 21일 HWP 성찰에 기록된 결론 수정 장면이다. 실제 녹취 인용이나 현재 CSV 재계산 결과로 소개하지 않는다.
+s24는 강미선 9월 21일 HWP 성찰에 기록된 결론 수정 장면이다. 실제 녹취 인용이나 현재 CSV 재계산 결과로 소개하지 않는다.
 
 [진입]은 자동 첫 단계, [클릭]은 장 안의 다음 단계다. [쉼]·[강조]는 읽지 않는 지시다. 출처와 제작 메모도 낭독하지 않는다. 장 전환 클릭은 각 장 끝에서 한다. 본문·노트는 `story_data.json`의 같은 원문이다. 10분 축약은 필수 아님.
 '''
 for s in slides:
- script+=f"\n## {s['number']:02}. {s['title']}\n\n{s['act']} · 블록 {s['block']} · {timefmt(s['start_seconds'])}~{timefmt(s['start_seconds']+s['seconds'])} · {s['spoken_chars']}자 · 낭독 {s['speech_seconds_at_300']}초 + 쉼·조작 {s['pause_control_seconds']}초\n\n"+mdsteps(s)+'\n\n[다음 장]'+('\n\n제작 메모: '+s['risk'] if s['risk'] else '')+'\n\n출처: '+'; '.join(mdref(r) for r in s['refs'])+'\n'
+ script+=f"\n## {s['number']:02}. {s['title']}\n\n{AL(s)} · 블록 {s['block']} · {timefmt(s['start_seconds'])}~{timefmt(s['start_seconds']+s['seconds'])} · {s['spoken_chars']}자 · 낭독 {s['speech_seconds_at_300']}초 + 쉼·조작 {s['pause_control_seconds']}초\n\n"+mdsteps(s)+'\n\n[다음 장]'+('\n\n제작 메모: '+s['risk'] if s['risk'] else '')+'\n\n출처: '+'; '.join(mdref(r) for r in s['refs'])+'\n'
 script+='\n## 예상 질의응답\n\n본 발표 30분과 별도다.\n'
 for i,q in enumerate(d['qa'],1):script+=f"\n### {i}. {q['question']}\n\n{q['answer']}\n\n근거: "+'; '.join(mdref(r) for r in q['refs'])+' '+q['location']+'\n'
 (P/'발표대본.md').write_text(script)
-font_faces='\n'.join(f'@font-face{{font-family:Paperlogy;font-style:normal;font-weight:{i*100};src:url("../../deck/assets/fonts/Paperlogy-{i}{n}.woff2") format("woff2");}}' for i,n in enumerate(['Thin','ExtraLight','Light','Regular','Medium','SemiBold','Bold','ExtraBold','Black'],1))
-css=font_faces+'''\n@page{size:A4;margin:16mm 17mm;}*{box-sizing:border-box}body{font-family:Paperlogy,sans-serif;font-weight:500;font-size:17pt;line-height:1.65;color:#142b3a;margin:0;word-break:keep-all}main{max-width:185mm;margin:auto}h1{font-size:28pt;line-height:1.35}h2{font-size:23pt;line-height:1.35;margin:0 0 8mm;font-weight:800}h3{font-size:19pt;break-after:avoid}.qa article{break-inside:avoid;page-break-inside:avoid}.cover,.scene,.qa{break-before:page;padding-top:2mm}.cover{break-before:auto}.meta{font-size:11pt;color:#405866;line-height:1.5}.cue{font-size:12pt;font-weight:700;color:#005b6c;margin:6mm 0 2mm;break-after:avoid}.cue span{font-weight:400;color:#526574}.speech{margin:0 0 4mm;orphans:3;widows:3}.step{break-inside:avoid}.sources{font-size:9pt;line-height:1.45;padding-left:4mm;overflow-wrap:anywhere;word-break:break-all}.sources li{margin-bottom:2mm}.risk{font-size:10pt;line-height:1.5;background:#fff6df;padding:3mm}.next{font-size:11pt;font-weight:700;margin-top:5mm;clear:both;break-inside:avoid}.production{break-before:page;padding-top:2mm}.production .risk{break-inside:avoid}.production h2{font-size:20pt}a{color:inherit;text-decoration:none}@media screen{body{background:#eef1f4}main{background:#fff;padding:15mm;max-width:220mm}.scene,.qa{border-top:1px solid #c6ced5;margin-top:16mm;padding-top:12mm}}'''
-body=f'<section class="cover"><h1>발표대본 초안</h1><h2>국어 교사가 왜<br>데이터 수업을?</h2><p>국어 교사 김형훈<br>등촌중학교 연구 4팀</p><p class="meta">36장 · 30분 · 말할 본문 {total:,}자<br>GATE 1 검토용 · 실제 리허설 전</p><p class="risk">24장 클라이맥스는 강미선의 HWP 성찰 기록에 근거합니다. 인용 결론과 수치는 교사 기록이며 녹취·현재 CSV 재계산값과 구분합니다.</p><p class="meta">[진입]은 자동 첫 단계입니다. [클릭]은 내부 단계 이동입니다. 쉼·강조·출처·제작 메모는 읽지 않습니다. 문구와 노트는 같은 원문에서 생성했습니다.</p></section>'
+font_faces='@font-face{font-family:Pretendard;font-weight:45 920;src:url("../../deck/assets/fonts/PretendardVariable.woff2") format("woff2-variations");}'
+css=font_faces+'''\n@page{size:A4;margin:16mm 17mm;}*{box-sizing:border-box}body{font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-weight:500;font-size:17pt;line-height:1.65;color:#142b3a;margin:0;word-break:keep-all}main{max-width:185mm;margin:auto}h1{font-size:28pt;line-height:1.35}h2{font-size:23pt;line-height:1.35;margin:0 0 8mm;font-weight:800}h3{font-size:19pt;break-after:avoid}.qa article{break-inside:avoid;page-break-inside:avoid}.cover,.scene,.qa{break-before:page;padding-top:2mm}.cover{break-before:auto}.meta{font-size:11pt;color:#405866;line-height:1.5}.cue{font-size:12pt;font-weight:700;color:#005b6c;margin:6mm 0 2mm;break-after:avoid}.cue span{font-weight:400;color:#526574}.speech{margin:0 0 4mm;orphans:3;widows:3}.step{break-inside:avoid}.sources{font-size:9pt;line-height:1.45;padding-left:4mm;overflow-wrap:anywhere;word-break:break-all}.sources li{margin-bottom:2mm}.risk{font-size:10pt;line-height:1.5;background:#fff6df;padding:3mm}.next{font-size:11pt;font-weight:700;margin-top:5mm;clear:both;break-inside:avoid}.production{break-before:page;padding-top:2mm}.production .risk{break-inside:avoid}.production h2{font-size:20pt}a{color:inherit;text-decoration:none}@media screen{body{background:#eef1f4}main{background:#fff;padding:15mm;max-width:220mm}.scene,.qa{border-top:1px solid #c6ced5;margin-top:16mm;padding-top:12mm}}'''
+body=f'<section class="cover"><h1>발표대본</h1><h2>국어 교사가 왜<br>데이터 수업을?</h2><p>국어 교사 김형훈<br>등촌중학교 연구 4팀</p><p class="meta">36장 · 30분 · 말할 본문 {total:,}자<br>실제 리허설 전</p><p class="risk">24장 클라이맥스는 강미선의 HWP 성찰 기록에 근거합니다. 인용 결론과 수치는 교사 기록이며 녹취·현재 CSV 재계산값과 구분합니다.</p><p class="meta">[진입]은 자동 첫 단계입니다. [클릭]은 내부 단계 이동입니다. 쉼·강조·출처·제작 메모는 읽지 않습니다. 문구와 노트는 같은 원문에서 생성했습니다.</p></section>'
 notes=[]
 for s in slides:
  notebody=htmlsteps(s)+htmlrefs(s)
  notes.append(f'<aside class="notes" data-slide-id="{s["id"]}" data-source="story_data.json">{notebody}</aside>')
- body+=f'<section class="scene" id="{s["id"]}"><h2>{s["number"]:02}. {esc(s["title"])}</h2><p class="meta">{s["act"]} · 블록 {s["block"]} · {timefmt(s["start_seconds"])}~{timefmt(s["start_seconds"]+s["seconds"])}<br>본문 {s["spoken_chars"]}자 · 낭독 {s["speech_seconds_at_300"]}초 + 쉼·조작 {s["pause_control_seconds"]}초</p>'+htmlsteps(s)+'<p class="next">[다음 장]</p>'+(f'<p class="risk">제작 메모: {esc(s["risk"])}</p>' if s['risk'] and s['number']!=31 else '')+(htmlrefs(s) if s['number']!=31 else '')+'</section>'
+ body+=f'<section class="scene" id="{s["id"]}"><h2>{s["number"]:02}. {esc(s["title"])}</h2><p class="meta">{AL(s)} · 블록 {s["block"]} · {timefmt(s["start_seconds"])}~{timefmt(s["start_seconds"]+s["seconds"])}<br>본문 {s["spoken_chars"]}자 · 낭독 {s["speech_seconds_at_300"]}초 + 쉼·조작 {s["pause_control_seconds"]}초</p>'+htmlsteps(s)+'<p class="next">[다음 장]</p>'+(f'<p class="risk">제작 메모: {esc(s["risk"])}</p>' if s['risk'] and s['number']!=31 else '')+(htmlrefs(s) if s['number']!=31 else '')+'</section>'
  if s['number']==31:body+='<section class="production"><h2>31장 제작메모·출처(낭독 제외)</h2>'+f'<p class="risk">{esc(s["risk"])}</p>'+htmlrefs(s)+'</section>'
 body+='<section class="qa"><h2>예상 질의응답</h2><p class="meta">본 발표 30분과 별도입니다.</p>'
 for i,q in enumerate(d['qa'],1):body+=f'<article><h3>{i}. {esc(q["question"])}</h3><p>{esc(q["answer"])}</p><p class="meta">{esc(q["location"])}</p>{htmlrefs(q)}</article>'
 body+='</section>'
-(P/'발표대본.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>30분 발표대본 초안</title><style>'+css+'</style></head><body><main>'+body+'</main></body></html>')
+(P/'발표대본.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>30분 발표대본</title><style>'+css+'</style></head><body><main>'+body+'</main></body></html>')
 (P/'notes_fragments.html').write_text('\n'.join(notes))
 # 계약 구조의 마크업 후보, 검토 파일에만 저장
 sigmarks=[]

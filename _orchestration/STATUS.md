@@ -152,3 +152,62 @@ sources·style은 종료했고 story는 감독 지시에 따라 중단했다. ar
 | 2026-11-02T01:43:14+09:00 | 빌드 OK(피드백01 반영) | 36장·103단계 재빌드. 문서확대·실제근거14컷·사진복구·5행매트릭스·대형키문구·축약출처 반영. 내부 cues/action 출력 제거, 시그니처 보존 | 최종 정적검사 중. 화면 재캡처·콘솔 검수는 Claude 담당 |
 | 2026-11-02T01:43:58+09:00 | 피드백01 정적 QA 완료 / GATE 2 재검수 대기 | 36장·103단계 동기화, 일반29장 배경·대형키, 근거14컷·5행표·사진픽셀 정상, 누락·외부자산0. 감독 시그니처 해시·원고 보존 | 문서 줌 좌표는 육안 추정. 실제 겹침·잘림·콘솔·모션 재검수는 Claude 담당 |
 | 2026-11-02T01:56:37+09:00 | 최종 배포 완료(Claude) | 윤문 5종(humanize-korean·korean-humanizer·humanizer·review-ai-expressions·patina 진단) 반영, QA 2회 수정, edupower.alluser.kr 재배포, 운영 시나리오 8/8 통과, GitHub private push | 없음 |
+
+## 설계서02 전면 개편 — 진행 (2026-11-02)
+
+사용자의 새 지시에 따라 REDESIGN_02.md 전체를 읽고 일반 장면의 레이아웃·모션을 병렬로 개편한다. 최우선은 밝은 종이 질감 테마이며 장별 T1~T19 배정을 그대로 따른다. 원고는 `story_data.json`만 읽고 수정하지 않는다. 레이아웃 담당은 빌더·research.css, 모션 담당은 scenes-research.js, 총괄은 Pretendard·숫자 HUD·전 장 공통 배경과 검증을 맡는다. 시그니처 CSS/JS는 Claude 소유로 수정하지 않는다. PA01~PA14가 아직 없으면 종이 placeholder를 사용하고, 배경 영상이 없으면 코드 배경으로 대체한다.
+
+## ART_02 종이 디오라마 재제작
+- 참고 grid.jpg 시각 확인 완료. 내장 imagegen으로 PA01~PA14 생성 착수. PA01~PA05·PA14 우선, 6장 확보 즉시 영상 병행. 다운로드·sandbox_exec 사용 금지 준수.
+
+- ART_02: 이미지 PA01~PA14 원본 PNG 14장 저장·시각 검수 완료. PA03 6손·PA10 4손 보정. design/paper_manifest.json에 크기·해시 기록.
+- 영상: Kling 4.0, 720p, 5초, 각1개, 견적 각11.25/총67.5 credits. 업로드 HTTP403으로 허용된 text-to-video 전환. PA01/02/03/05/14 접수, PA04 동시생성 제한429로 대기. design/paper_video_jobs.json에 프롬프트·job ID 기록. 다운로드·sandbox_exec 미사용.
+
+- ART_02 추가 지시 수신: 기존 배경6개 완료 뒤 CV01 응결·CV02 설명과 질문 2개를 같은 Kling4/720p/5초/1개 설정으로 제작. 현재 완료 PA01·PA02·PA14의 URL 3개 우선 저장.
+
+- ART_02 재개: PA03 기존 완료 URL 회수, PA05 기존 작업 진행 중. PA04 신규 접수 성공(job 75169444-15bb-46c8-b6bd-0cb5f3f5fa02). 중복 생성 없음. CV01/02 프롬프트 준비; 배경6개 완료 후 순차 제출.
+
+## 빌드 OK(설계서02) — 감독 전 장 시각 검수 대기
+
+REDESIGN_02 0~7절 및 감독 overlap 기준을 반영했다. 레이아웃·모션·QA를 병렬 수행했다. 원고 `story_data.json`과 Claude 시그니처 원본은 수정하지 않았다. 최신 시그니처는 빌드 때 그대로 복사한다. 실제 배포·live 동기화·GitHub push는 하지 않았다.
+
+### 구현
+
+- 일반29장을 지정 T1~T19 배정대로 구성했다. 텍스트·미디어 존을 분리하고 밝은 크림 종이, 흑연, 청록·세이지·코랄·머스터드 테마를 적용했다. Paperlogy18개 파일을 제거하고 PretendardVariable로 교체했다. 화면 한자·배점과 HUD 한자를 제거했다. s03은 실제300px(축소 변환 없음), s20은400px 마스크 타이포다.
+- `scenes-research.js`에 Split Text, 가변 굵기 물결, 마스크 리빌, FLIP, 마키, SVG 경로, 3D 카드, 선 드로잉, 종이 왜곡, 스프링, 자릿수 롤링, 스포트라이트를 배분했다. s31 마지막 단계에서만 종이조각36개를 사용하며 이탈 때 제거한다. 일반29장 최소3종·고유 조합29개를 모션 매니페스트로 확인했다.
+- 전36장 `.bg-motion`: 흐르는 선·데이터점/연결선·메시·격자 파동, 종이 빛 이동, SVG노이즈3.5%·섬유결·비네팅. 감소모션 정지와 이탈정리 적용. 엔진에는 종이 와이프·줌블러·슬라이드업·디졸브4종 전환을 적용했다. GSAP·motion-graphics·css-animations·animejs 스킬의 해당 원칙을 기존 HTML 덱에 적용했다.
+- PA01~PA14 모두 연결했다. 도착한 bg_PA01·02·03·14와 JPG 포스터를 연결했다. 일반 장은 짝수 장 영상/홀수 장 코드 배경으로 교대하며 없는 영상은 코드 배경이다. 막 영상 후보는 PA02/03/04/05, 오프닝PA01, 엔딩PA14다.
+- §7: s17 모자이크 한 칸은 `cv01_condense.mp4`(리빌 후 재생·둥근 종이 프레임), 없으면PA01. s20은 `cv02_stage.mp4`를 Pretendard `9.21`의 canvas 알파 마스크 안에 재생하며 없거나 재생할 수 없으면PA04. s21은cv02 배경 루프, 없으면PA04. s23에는 내용 영상을 넣지 않았다. 실제cv01/cv02는 검증 빌드 시점에 미도착이어서 이미지 대체 상태다.
+
+### 최종 검사
+
+| 검사 | 결과 |
+|---|---|
+| 빌드·구문 | 36장·103단계, Python/JS 오류0 |
+| 원고/시그니처 | 빌드 원고SHA 최신 일치. 시그니처 파일은 원본 복사만 수행 |
+| 1920×1080 정적 좌표 | 일반29장 지정타입 일치, 텍스트/미디어 존 교차0 |
+| Chromium103단계 | 콘솔0·페이지오류0·HTTP404 0·텍스트/미디어 겹침0·글자잘림0·화면한자/배점0·누락이미지0 |
+| 감독 `overlap.js` | **36장·문제 있는 장0·페이지 오류0**. 글자↔미디어·글자↔글자·무대 밖·잘림 모두0 |
+| 모션 | 일반88단계 실행오류0, 롤링 최종15, FLIP 영역확대, 컨페티36→이탈후0 확인 |
+| 배경 | 36장 연결, 프레임진행 및 감소모션 정지 통과 |
+| 내용영상 기능 | 임시 독립 fixture에서5항목 통과: s17리빌후재생/프레임, s20실제영상+문자마스크, s21루프, s23미사용, 감소모션정지. 원본 자산 변환 없음 |
+
+시스템 Chrome channel은 덱 초기화 대기에서30초 timeout이었다. 감독 `overlap.js`는 수정하지 않고 browser-adapter.cjs로 실행 브라우저만 설치된 Chromium으로 대체했다. 최초 검사에서 s18 단위라벨과 SVG viewport 교차를 발견해 전용 행으로 분리한 뒤 전36장 재검사0건을 확인했다. 로컬 Chromium은 H.264 디코더가 없어 내용영상 기능은 임시 VP9 MP4 테스트패턴으로 확인했다. **실제 H.264 영상 재생·현장60fps·전체 장의 시각 연출은 Claude가 최종 확인한다.**
+
+검사 산출물:
+- [감독 겹침검사 최종0건](checks/redesign02/claude_overlap_final.json)
+- [103단계 검사](checks/redesign02/browser_validation.json), [검사 스크립트](checks/redesign02/verify.mjs), [Chromium adapter](checks/redesign02/browser-adapter.cjs)
+- [내용영상 기능검사](checks/redesign02/content_video_validation.json)
+- [레이아웃 좌표](../deck/build/layout_zones.json), [장별 모션](../deck/build/motion_manifest.json), [검증파일 해시](checks/redesign02/artifact_hashes.json), [빌드 스냅샷](checks/redesign02/final_build_snapshot.json)
+
+미도착 bg_PA04·PA05 및 cv01/cv02가 추가되면 `python3 deck/build/build_deck.py`를 실행해 연결한다. 파일이 없으면 이미지/코드 대체 경로가 유지된다. 이후 live 반영과 배포는 감독이 수행한다.
+
+**빌드 OK(설계서02). 추가 작업 없이 멈추고 Claude 검수를 기다린다.**
+
+- ART_02: 배경 영상6개 전부 completed, URL 6개 저장 완료. balance/transactions 조회: 잔액201.25, 오늘 프로젝트 지출78.75(기존 오프닝 포함). CV01·CV02 순차 생성 시작.
+
+- CV01·CV02 모두 접수 완료. 잔액178.75, 오늘 프로젝트 지출101.25로 balance 기록 갱신(거래9건, 기존 오프닝 포함). 이미지 업로드403으로 모든 ART_02 영상은 허용된 text-to-video.
+
+- 감독 고정 규칙: 앞으로 모든 영상은720p만 생성. 더 높은 해상도·업스케일 금지. 이미 접수한 CV01·CV02도720p·5초·1개이며 변경 없음.
+
+- CV01(0c090c37-6d46-46da-b8fa-ac008b958bb5)·CV02(d558f710-d4b3-4fbd-bbcc-5cb51b43d122): 720p로 접수·결제 완료, 마지막 정상 조회 in_progress. 이후 Higgsfield MCP HTTP 연결 오류가 반복되어 결과 URL 회수 대기. 배경6개 completed/URL 저장 완료. 중복 재생성 없음.
