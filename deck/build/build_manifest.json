@@ -1,7 +1,7 @@
 {
   "design": "REDESIGN_02",
   "source": "_orchestration/storyboard/story_data.json",
-  "sha256": "d3060808b9666f325b770c691c2b44a5d299f9d04cdf0f27ff1cdf3f20fdfe07",
+  "sha256": "642576a3e00f9d521c6f421db8303b1a04e336220eb84725ae115f15b5a8a414",
   "slides": 36,
   "steps": 103,
   "layouts": {

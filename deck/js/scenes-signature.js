@@ -30,7 +30,7 @@
         for (let i = 0; i < len; i++) {
           const settle = (i / len) * 0.7 + 0.3;      // 앞 글자부터 차례로 확정
           if (o.p >= settle) out += to[i] ?? "";
-          else if (o.p >= settle - 0.35) out += to[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          else if (o.p >= settle - 0.35) out += /\s/.test(to[i] || "") ? to[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
           else out += start[i] ?? "";
         }
         el.textContent = out;
@@ -67,7 +67,7 @@
   /* ------------------------------------------------------------------ */
   /* 데이터 입자장: 떠다니기(drift) ↔ 글자 모양으로 모이기(form)         */
   /* ------------------------------------------------------------------ */
-  function field(canvas, { count = 900, color = "#1f5c5a", accent = "#e2725b", link = "31,92,90" } = {}) {
+  function field(canvas, { count = 900, color = "#1f5c5a", accent = "#e2725b", link = "31,92,90", size = 1, strong = 0.9 } = {}) {
     const W = 1920, H = 1080, DPR = Math.min(2, devicePixelRatio || 1);
     canvas.width = W * DPR; canvas.height = H * DPR;
     const g = canvas.getContext("2d");
@@ -113,16 +113,19 @@
           for (let j = i + step; j < Math.min(P.length, i + 60); j += step) {
             const b = P[j], dx = a.dx - b.dx, dy = a.dy - b.dy, d2 = dx * dx + dy * dy;
             if (d2 < 9000) {
-              g.strokeStyle = `rgba(${link},${(1 - d2 / 9000) * 0.32 * state.link * state.alpha})`;
+              g.strokeStyle = `rgba(${link},${(1 - d2 / 9000) * 0.45 * state.link * state.alpha})`;
               g.beginPath(); g.moveTo(a.dx, a.dy); g.lineTo(b.dx, b.dy); g.stroke();
             }
           }
         }
       }
       for (const p of P) {
-        g.globalAlpha = p.a * state.alpha;
+        // 글자 형상으로 모일수록 진하고 크게 (밝은 종이 배경에서도 또렷하게)
+        const a = p.a + (strong - p.a) * ease;
+        g.globalAlpha = a * state.alpha;
         g.fillStyle = p.hot ? accent : color;
-        g.beginPath(); g.arc(p.dx, p.dy, p.hot ? p.r * 1.8 : p.r, 0, 6.283); g.fill();
+        const r = (p.hot ? p.r * 1.8 : p.r) * size * (1 + 0.35 * ease);
+        g.beginPath(); g.arc(p.dx, p.dy, r, 0, 6.283); g.fill();
       }
       g.globalAlpha = 1;
     }
@@ -148,7 +151,7 @@
 
     /* ================================================================ */
     "sig-opening"(c) {
-      const fx = field(c.$(".sig-field"), { count: REDUCED ? 500 : (c.el.dataset.formText ? 2600 : 1100) });
+      const fx = field(c.$(".sig-field"), { count: REDUCED ? 500 : (c.el.dataset.formText ? 2600 : 1100), color: "#174a48", accent: "#d9603f", size: 1.5, strong: 0.95 });
       c.onLeave(() => fx.stop());
       const titleLines = (c.el.dataset.formText || "").split("|").filter(Boolean);
       return [
@@ -167,10 +170,10 @@
           if (k) tl.add(x.typeIn(k, { speed: 0.035, caret: false }), 0.3);
           const q = x.$(".sig-question");
           if (q) {
-            const text = q.dataset.final || q.textContent;
+            const text = (q.dataset.final || q.textContent).replace(/\s*\|\s*/g, "\n");
             q.dataset.final = text;
             tl.fromTo(q, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.9);
-            tl.add(scramble(q, text, { duration: 1.6, from: text.replace(/\S/g, "·") }), 0.9);
+            tl.add(scramble(q, text, { duration: 1.6, from: text.replace(/[^\s]/g, "·") }), 0.9);
           }
           if (x.instant) fx.draw();
           return tl;
@@ -181,6 +184,7 @@
           const q = x.$(".sig-question");
           if (q) {
             settle(q);
+            if (!q.dataset.split) q.innerHTML = q.textContent.split("\n").map(t => t.replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]))).join("<br>");
             const chars = x.split(q);
             tl.to(chars, {
               x: () => gsap.utils.random(-500, 500), y: () => gsap.utils.random(-300, 300),
@@ -189,16 +193,18 @@
             }, 0);
           }
           if (titleLines.length) {
-            fx.sampleText(titleLines, { font: `900 ${c.el.dataset.formSize || 150}px Pretendard`, lineH: (+c.el.dataset.formSize || 150) * 1.15, gap: 5 });
+            fx.sampleText(titleLines, { font: `900 ${c.el.dataset.formSize || 150}px Pretendard`, lineH: (+c.el.dataset.formSize || 150) * 1.15, gap: 5, cx: +(c.el.dataset.formX || 760) });
+            const veil = x.$(".sig-veil");
+            if (veil) tl.to(veil, { opacity: 1, duration: 0.8 }, 0.3);
             tl.to(fx.state, { form: 1, link: 1, duration: 2.2, ease: "power2.inOut" }, 0.4);
-            tl.to(fx.state, { alpha: 0.16, duration: 0.9 }, 3.4);
+            tl.to(fx.state, { alpha: 0.14, duration: 0.9 }, 4.1);
           }
           const lines = x.$$(".sig-title .l");
           tl.fromTo(lines, { yPercent: 110, autoAlpha: 0, clipPath: "inset(0 0 100% 0)" },
-            { yPercent: 0, autoAlpha: 1, clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "expo.out", stagger: 0.14 }, titleLines.length ? 3.5 : 0.6);
+            { yPercent: 0, autoAlpha: 1, clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "expo.out", stagger: 0.14 }, titleLines.length ? 4.2 : 0.6);
           tl.fromTo(x.$$(".sig-sub"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8 }, "-=0.5");
           const veil = x.$(".sig-veil");
-          if (veil) tl.fromTo(veil, { opacity: 0.55 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, titleLines.length ? 3.3 : 0.5);
+          
           if (x.instant) { fx.state.form = titleLines.length ? 1 : 0; fx.state.alpha = 0.16; fx.state.link = 1; fx.draw(); }
           return tl;
         },
@@ -348,9 +354,9 @@
           tl.fromTo(fx.state, { alpha: 0 }, { alpha: 0.4, duration: 1.5 }, 0);
           const q = x.$(".sig-echo");
           if (q) {
-            const t = q.dataset.from || q.textContent;
+            const t = (q.dataset.from || q.textContent).replace(/\s*\|\s*/g, "\n");
             tl.set(q, { autoAlpha: 1 }, 0.3);
-            tl.add(scramble(q, t, { duration: 1.2, from: t.replace(/\S/g, "·") }), 0.3);
+            tl.add(scramble(q, t, { duration: 1.2, from: t.replace(/[^\s]/g, "·") }), 0.3);
           }
           if (x.instant) fx.draw();
           return tl;
@@ -362,7 +368,7 @@
           if (q && q.dataset.to) {
             settle(q, q.dataset.from);
             tl.to(q, { color: css(c.el, "--sig-warm", "#c4553f"), duration: 0.6 }, 0);
-            tl.add(scramble(q, q.dataset.to, { duration: 1.8, from: q.dataset.from || q.textContent }), 0);
+            tl.add(scramble(q, q.dataset.to, { duration: 1.8, from: (q.dataset.from || q.textContent).replace(/\s*\|\s*/g, "\n") }), 0);
           }
           return tl;
         },

@@ -37,8 +37,8 @@
 }
 .slide[data-scene="sig-opening"] .sig-kicker { position: absolute; left: 140px; top: 110px; font-weight: 500; font-size: 30px; letter-spacing: 0.04em; color: var(--sig-teal); }
 .slide[data-scene="sig-opening"] .sig-question {
-  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-  text-align: center; font-weight: 820; font-size: 124px; letter-spacing: -0.04em; line-height: 1.15; white-space: nowrap; color: var(--sig-ink);
+  position: absolute; left: 200px; right: 200px; top: 50%; transform: translateY(-50%);
+  text-align: center; font-weight: 820; font-size: 112px; letter-spacing: -0.04em; line-height: 1.2; white-space: pre-line; word-break: keep-all; color: var(--sig-ink);
   text-shadow: 0 2px 0 #fffdf8, 0 0 40px rgba(251,249,243,0.9);
   padding: 90px 0; background: radial-gradient(48% 50% at 50% 50%, rgba(251,249,243,0.94) 0%, rgba(251,249,243,0.82) 55%, rgba(251,249,243,0) 100%);
 }
@@ -104,7 +104,7 @@
 .slide[data-scene="sig-climax"] .sig-sweep { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255,253,248,0.7) 50%, transparent 65%); }
 
 /* ---------- ending ---------- */
-.slide[data-scene="sig-ending"] .sig-echo { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-weight: 800; font-size: 100px; letter-spacing: -0.04em; white-space: nowrap; color: var(--sig-ink); }
+.slide[data-scene="sig-ending"] .sig-echo { position: absolute; left: 180px; right: 180px; top: 50%; transform: translateY(-50%); text-align: center; font-weight: 800; font-size: 92px; line-height: 1.2; letter-spacing: -0.04em; white-space: pre-line; word-break: keep-all; color: var(--sig-ink); }
 .slide[data-scene="sig-ending"] .sig-final { position: absolute; left: 140px; right: 140px; top: 470px; text-align: center; font-weight: 880; font-size: 110px; line-height: 1.2; letter-spacing: -0.045em; color: var(--sig-ink); }
 .slide[data-scene="sig-ending"] .sig-final .w { display: inline-block; }
 .slide[data-scene="sig-ending"] .sig-final em { font-style: normal; color: var(--sig-warm); }
