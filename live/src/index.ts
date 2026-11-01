@@ -1,6 +1,6 @@
 import {DurableObject} from 'cloudflare:workers';
 import {cookie,issue,matches,setCookie,verify,type Session} from './auth';
-export interface Env {ASSETS:Fetcher; ROOMS:DurableObjectNamespace<DeckRoom>; HOST_PASSWORD?:string; VIEW_TOKEN?:string}
+export interface Env {ASSETS:Fetcher; ROOMS:DurableObjectNamespace<DeckRoom>; HOST_PASSWORD?:string; VIEW_TOKEN?:string; SESSION_SECRET?:string}
 const LIFE=12*60*60*1000, CODE=/^[A-HJ-NP-Z2-9]{6}$/;
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'SAMEORIGIN'};
 const json=(x:unknown,status=200,extra:Record<string,string>={})=>Response.json(x,{status,headers:{...headers,...extra}});
@@ -12,7 +12,9 @@ async function body(req:Request):Promise<Record<string,unknown>> {
   while(true){const {value,done}=await reader.read();if(done)break;n+=value.length;if(n>4096){await reader.cancel();throw Error('JSON');}text+=decoder.decode(value,{stream:true});}
   const parsed=JSON.parse(text+decoder.decode());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('JSON');return parsed;
 }
-async function session(req:Request,env:Env,role:Session['role']) {return verify(cookie(req,role),role==='view'?env.VIEW_TOKEN:env.HOST_PASSWORD,role);}
+// 세션 서명 키: 별도 SESSION_SECRET + 발표자 비밀번호(비밀번호를 바꾸면 기존 세션도 무효화)
+const hostKey=(env:Env)=>env.HOST_PASSWORD?(env.SESSION_SECRET||'')+'|'+env.HOST_PASSWORD:undefined;
+async function session(req:Request,env:Env,role:Session['role']) {return verify(cookie(req,role),role==='view'?env.VIEW_TOKEN:hostKey(env),role);}
 function room(env:Env,code:string){return env.ROOMS.getByName(code);}
 export default {
   async fetch(req:Request,env:Env):Promise<Response> {
@@ -22,10 +24,10 @@ export default {
       if(path.startsWith('/api/')) {
         if((req.method!=='GET'||req.headers.has('Upgrade'))&&req.headers.get('Origin')!==url.origin)return fail('같은 사이트에서 요청해 주세요.',403);
         if(path==='/api/login'&&req.method==='POST') {
-          if(!env.HOST_PASSWORD||env.HOST_PASSWORD.length<16)return fail('HOST_PASSWORD 설정이 필요합니다.',503);
+          if(!env.HOST_PASSWORD||env.HOST_PASSWORD.length<8)return fail('HOST_PASSWORD 설정이 필요합니다.',503);
           const {password}=await body(req);
           if(typeof password!=='string'||password.length>256||!await matches(password,env.HOST_PASSWORD))return fail('비밀번호를 확인해 주세요.',401);
-          return json({ok:true},200,{'Set-Cookie':setCookie(req,'host',await issue(env.HOST_PASSWORD,'host',Date.now()+LIFE))});
+          return json({ok:true},200,{'Set-Cookie':setCookie(req,'host',await issue(hostKey(env)!,'host',Date.now()+LIFE))});
         }
         if(path==='/api/logout'&&req.method==='POST')return json({ok:true},200,{'Set-Cookie':setCookie(req,'host','',0)});
         if(path==='/api/session'&&req.method==='GET')return json({host:!!host,audience:await session(req,env,'audience')});
@@ -47,7 +49,7 @@ export default {
           if(!env.HOST_PASSWORD)return fail('서버 설정이 필요합니다.',503);
           const r=await room(env,code).fetch(url.origin+'/state');if(!r.ok)return r;
           const state=await r.json() as RoomState;
-          return json({code},200,{'Set-Cookie':setCookie(req,'audience',await issue(env.HOST_PASSWORD,'audience',state.expires,code),Math.floor((state.expires-Date.now())/1000))});
+          return json({code},200,{'Set-Cookie':setCookie(req,'audience',await issue(hostKey(env)!,'audience',state.expires,code),Math.floor((state.expires-Date.now())/1000))});
         }
         const m=path.match(/^\/api\/rooms\/([A-HJ-NP-Z2-9]{6})(\/ws)?$/);
         if(m&&req.method==='GET') {
